@@ -3,8 +3,7 @@ import { PROJECTS } from "../../data/projects";
 import { GitHubIcon, LinkedInIcon } from "../SocialIcons/icons";
 import styles from "./Hero.module.css";
 
-// flip to true once /headshot.jpg exists in public/
-const HAS_HEADSHOT = false;
+const HAS_HEADSHOT = true;
 
 export function Hero() {
   return (
