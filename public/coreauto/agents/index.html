@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI agent network | Nathaniel York</title>
+<meta name="description" content="Nathaniel York: Amazon resale business, and the AI agent system I built to help run it.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b0c; --panel: #111113; --card: #141416; --tile: #18181b;
+    --line: #1e1e21; --border: #2a2a2e; --text: #ededed; --text-2: #b4b4b9; --muted: #8a8a90;
+    --ok: #4ADE80; --ok-ink: #052e16; --warn: #FBBF24; --warn-bg: #2a2108; --warn-line: #4a3a10; --flow: #3f7d56;
+    --head: 'Space Grotesk', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--ok); text-decoration: none; } a:hover { color: #86EFAC; text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.2; margin: 0; }
+  h2 { font-size: 26px; margin-bottom: 6px; }
+  h3 { font-size: 17px; margin-bottom: 6px; }
+  p { margin: 0 0 10px; color: var(--text-2); }
+  ul { margin: 0; padding-left: 20px; color: var(--text-2); }
+  li { margin: 4px 0; }
+  strong { color: var(--text); font-weight: 600; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+
+  .robot { display: inline-block; flex: 0 0 auto; }
+  .robot svg { image-rendering: pixelated; display: block; width: 100%; height: 100%; }
+
+  header.hero { padding: 60px 0 36px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ok); margin-bottom: 14px; }
+  .hero h1 { font-size: 44px; margin-bottom: 12px; }
+  .hero .lede { font-size: 19px; color: var(--text-2); max-width: 640px; margin-bottom: 22px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); color: var(--text); background: var(--card); font-weight: 500; font-size: 15px; }
+  .btn:hover { border-color: #4a4a50; color: var(--text); text-decoration: none; }
+  .btn.primary { background: var(--ok); color: var(--ok-ink); border-color: var(--ok); }
+  .btn.primary:hover { color: var(--ok-ink); background: #86EFAC; }
+
+  nav.toc { position: sticky; top: 0; z-index: 5; background: rgba(11,11,12,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 20px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; }
+  nav.toc a { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  nav.toc a:hover { color: var(--text); text-decoration: none; }
+
+  section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+  .sub { color: var(--muted); margin-bottom: 24px; }
+  .label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stat .n { font-family: var(--head); font-size: 30px; font-weight: 600; color: var(--text); }
+  .stat .l { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .more { display: inline-block; margin-top: 4px; font-weight: 500; }
+
+  /* Accordions */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; }
+  details[open] { border-color: var(--border); }
+  summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: var(--text); font-weight: 500; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; margin-left: auto; flex: 0 0 8px; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+  details[open] > summary::after { transform: rotate(-135deg); }
+  summary:hover::after { border-color: var(--text); }
+  summary .num { flex: 0 0 26px; height: 26px; border-radius: 50%; border: 1px solid var(--flow); color: var(--ok); font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  summary .hint { color: var(--muted); font-weight: 400; font-size: 14px; }
+  .body { padding: 0 16px 16px 54px; }
+  .body.flat { padding-left: 16px; }
+  .body p:last-child { margin-bottom: 0; }
+
+  .media { border: 1px dashed var(--border); border-radius: 14px; background: var(--panel); aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-family: var(--mono); font-size: 13px; padding: 20px; margin-bottom: 8px; }
+  .media.small { aspect-ratio: 4 / 3; margin: 0; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+  /* Agent cards */
+  .agents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .agents details { margin: 0; }
+  .agents summary { flex-wrap: wrap; align-items: flex-start; padding: 16px; }
+  .agents summary .robot { width: 44px; height: 38px; }
+  .agents summary .txt { flex: 1 1 0; min-width: 0; }
+  .agents summary .txt b { display: block; font-family: var(--head); font-weight: 600; }
+  .agents summary .txt span { display: block; color: var(--muted); font-weight: 400; font-size: 14px; line-height: 1.4; margin-top: 2px; }
+  .agents summary::after { margin-top: 6px; }
+  .agents .body { padding: 0 16px 16px; }
+  .calls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .call { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--border); color: var(--text-2); }
+
+  .big-num { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 20px; }
+  .big-num .n { font-family: var(--head); font-size: 30px; font-weight: 600; }
+  .big-num .l { font-size: 13px; color: var(--muted); }
+  .tag { font-family: var(--mono); font-size: 11px; color: var(--ok); border: 1px solid var(--flow); border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+  details.warn summary { color: var(--warn); }
+
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .work .card { padding: 16px 18px; }
+  .work .when { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .work p { font-size: 15px; margin: 0; }
+
+
+  /* Run walkthrough */
+  .run { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .run-steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .rs { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 4px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); text-align: center; transition: border-color .2s, color .2s, background .2s, transform .2s; min-height: 92px; }
+  .rs:hover { color: var(--text); border-color: var(--border); }
+  .rs:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+  .rs.on { color: var(--text); border-color: var(--ok); background: #102017; transform: translateY(-2px); }
+  .rs.done { color: var(--text-2); border-color: var(--flow); }
+  .rs .nm { font-size: 12px; font-weight: 500; line-height: 1.2; }
+  .rs .ico { width: 34px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--ok); }
+  .rs .robot { width: 34px; height: 30px; }
+  .rs .trio { display: flex; gap: 2px; }
+  .rs .trio .robot { width: 20px; height: 18px; }
+  .run-track { height: 3px; background: var(--line); border-radius: 3px; margin: 14px 0 16px; overflow: hidden; }
+  .run-fill { height: 100%; width: 0; background: var(--ok); transition: width .4s ease; }
+  .run-cap { min-height: 92px; }
+  .run-k { font-family: var(--mono); font-size: 12px; color: var(--ok); }
+  .run-t { font-family: var(--head); font-size: 20px; font-weight: 600; margin: 2px 0 6px; }
+  .run-cap p { margin: 0; animation: runIn .35s ease; }
+  @keyframes runIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .run-ctl { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .ctl { all: unset; cursor: pointer; font-size: 13px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border); color: var(--text-2); }
+  .ctl:hover { color: var(--text); border-color: #4a4a50; }
+  .ctl:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+  .hint { color: var(--muted); font-size: 13px; font-weight: 400; }
+  details.guard { margin-top: 14px; }
+  details.guard summary .hint { margin-left: 4px; }
+  @media (max-width: 760px) {
+    .run-steps { grid-template-columns: repeat(4, 1fr); }
+    .rs { min-height: 84px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rs, .run-fill { transition: none; } .run-cap p { animation: none; } }
+
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ok); margin-bottom: 8px; }
+  .h2-sub { display: inline-block; margin-left: 10px; vertical-align: middle; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; color: var(--ok); border: 1px solid var(--flow); background: #102017; border-radius: 99px; padding: 3px 12px; }
+  @media (max-width: 760px) { .h2-sub { display: table; margin: 8px 0 0; } }
+  .play-btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 99px; background: var(--ok); color: var(--ok-ink); font-weight: 600; font-size: 15px; box-shadow: 0 0 0 0 rgba(74,222,128,.55); animation: playPulse 2s infinite; }
+  .play-btn:hover { background: #86EFAC; }
+  .play-btn:focus-visible { outline: 2px solid var(--ok); outline-offset: 3px; }
+  .play-btn .pi { font-size: 13px; width: 14px; text-align: center; }
+  .play-btn.started { animation: none; }
+  .play-btn.playing { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+  .play-btn.playing:hover { box-shadow: inset 0 0 0 1px #4a4a50; }
+  @keyframes playPulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.5); } 70% { box-shadow: 0 0 0 12px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+  @media (prefers-reduced-motion: reduce) { .play-btn { animation: none; } }
+  .shot { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: var(--muted); font-size: 13px; }
+  .shot:hover { border-color: var(--border); text-decoration: none; color: var(--text); }
+  .shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
+  .shot span { display: block; padding: 8px 12px; }
+  .stat-note { font-size: 14px; color: var(--muted); margin: -8px 0 20px; }
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-cap { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .topbar { border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  .back { color: var(--text-2); font-size: 14px; } .back:hover { color: var(--text); }
+  .topbar .who { font-family: var(--head); font-weight: 600; }
+  .page-head { padding: 44px 0 8px; }
+  .page-head h1 { font-size: 36px; margin-bottom: 8px; }
+  .page-head p { font-size: 17px; max-width: 660px; }
+  .page-head + section { border-top: 0; padding-top: 24px; }
+  .hub { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 40px 0 56px; }
+  .tile { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 270px; padding: 24px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); color: var(--text); transition: border-color .2s, transform .2s, background .2s; }
+  a.tile:hover { border-color: var(--flow); background: #121614; transform: translateY(-3px); text-decoration: none; color: var(--text); }
+  .tile .icon { height: 56px; display: flex; align-items: center; gap: 8px; }
+  .tile .icon img { height: 52px; width: auto; border-radius: 10px; }
+  .tile .icon .robot { width: 64px; height: 54px; }
+  .tile .icon .robot.sm { width: 40px; height: 34px; }
+  .tile h2 { font-size: 22px; margin: 0; }
+  .tile .kind { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); }
+  .tile p { margin: 0; font-size: 15px; }
+  .tile .metric { font-family: var(--head); font-size: 15px; color: var(--text); }
+  .tile .go { margin-top: auto; color: var(--ok); font-weight: 500; font-size: 15px; }
+  .tile.soon { border-style: dashed; }
+  .tile.soon .go { color: var(--muted); }
+  .badge-soon { position: absolute; top: 20px; right: 20px; font-family: var(--mono); font-size: 11px; padding: 3px 10px; border-radius: 99px; color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn-line); }
+  .logos { display: flex; gap: 10px; align-items: center; }
+  .logos img { height: 40px !important; }
+  @media (max-width: 760px) { .hub { grid-template-columns: 1fr; } .tile { min-height: 0; } .page-head h1 { font-size: 30px; } }
+  .lb { position: fixed; inset: 0; z-index: 50; background: rgba(5,5,6,.9); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 56px 20px 20px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: min(1400px, 100%); max-height: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  .lb-close { all: unset; cursor: pointer; position: fixed; top: 14px; right: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 14px; }
+  .lb-close:hover { border-color: #4a4a50; }
+  .lb-close:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+  .lb-cap { position: fixed; top: 20px; left: 20px; color: var(--text-2); font-size: 14px; }
+  .lb-nav { all: unset; cursor: pointer; position: fixed; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .lb-nav:hover { border-color: #4a4a50; }
+  .lb-prev { left: 12px; } .lb-next { right: 12px; }
+  footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    .hero h1 { font-size: 34px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid2, .work, .shots, .agents { grid-template-columns: 1fr; }
+    .body { padding-left: 16px; }
+    section { padding: 44px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">← Back to overview</a><span class="who">Nathaniel York</span></div></div>
+<main>
+<div class="page-head"><div class="wrap"><div class="kicker">AI agent network</div><h1>The NAB agent network</h1><p>Six Claude agents review every product in the business and recommend what to do. Built in late November 2026 on top of NAB amp. I make every decision.</p></div></div>
+<section id="agents">
+  <div class="wrap">
+
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/iVBRMqKzdAk?rel=0&amp;mute=1&amp;modestbranding=1&amp;playsinline=1" title="NAB Supply AI agents: daily product review demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="video-cap">1.5-minute demo, no audio. <a href="https://youtu.be/iVBRMqKzdAk" target="_blank" rel="noopener">Open on YouTube</a></p>
+
+    <div class="label">The agents</div>
+    <div class="agents">
+      <details><summary><span class="robot" data-robot="green"></span><span class="txt"><b>Profit Analyst</b><span>Profit and ROI after fees</span></span></summary>
+        <div class="body"><p>Checks each product against my 15% ROI minimum. Flags missing costs instead of guessing.</p><div class="calls"><span class="call">MEETS_MIN_ROI</span><span class="call">BELOW_MIN_ROI</span><span class="call">UNPROFITABLE</span><span class="call">MISSING_COST</span><span class="call">CHECK_PRICE</span></div></div></details>
+      <details><summary><span class="robot" data-robot="blue"></span><span class="txt"><b>Sales Analyst</b><span>Sales momentum</span></span></summary>
+        <div class="body"><p>Spots rising, falling and spiking sales. Treats a spike as unproven.</p><div class="calls"><span class="call">RISING</span><span class="call">STEADY</span><span class="call">DECLINING</span><span class="call">SPIKE</span><span class="call">NO_SALES</span><span class="call">NO_DATA</span></div></div></details>
+      <details><summary><span class="robot" data-robot="yellow"></span><span class="txt"><b>Operations Monitor</b><span>Orders and shipments</span></span></summary>
+        <div class="body"><p>Watches for stuck orders, sync problems, late or lost packages, damaged returns and stockouts. Never refunds or cancels.</p><div class="calls"><span class="call">OK</span><span class="call">MONITOR</span><span class="call">NEEDS_ATTENTION</span></div></div></details>
+      <details><summary><span class="robot" data-robot="purple"></span><span class="txt"><b>Inventory Advisor</b><span>Restock or drop</span></span></summary>
+        <div class="body"><p>Reads the other findings, then compares days of stock left with my targets and lead time. Suggests a quantity.</p><div class="calls"><span class="call">RESTOCK</span><span class="call">HOLD</span><span class="call">DROP</span><span class="call">INVESTIGATE</span></div></div></details>
+      <details><summary><span class="robot" data-robot="orange"></span><span class="txt"><b>Product Lead</b><span>One card per product</span></span></summary>
+        <div class="body"><p>Merges every finding into one action and one next step, and says whether the agents agree.</p><div class="calls"><span class="call">RESTOCK</span><span class="call">DROP</span><span class="call">INVESTIGATE</span><span class="call">NO_ACTION</span></div></div></details>
+      <details><summary><span class="robot" data-robot="original"></span><span class="txt"><b>Orchestrator</b><span>Runs it all</span></span></summary>
+        <div class="body"><p>Runs the agents, checks every output, flags conflicts, ranks by money and urgency, and writes the daily brief.</p></div></details>
+    </div>
+
+    <div class="label">How a run works</div>
+    <div class="run" id="run">
+      <div class="run-steps" role="tablist" aria-label="Steps of a run">
+        <button class="rs" data-i="0" role="tab"><span class="ico">⇣</span><span class="nm">Snapshot</span></button>
+        <button class="rs" data-i="1" role="tab"><span class="ico mono">Σ</span><span class="nm">Math</span></button>
+        <button class="rs" data-i="2" role="tab"><span class="trio"><span class="robot" data-robot="green"></span><span class="robot" data-robot="blue"></span><span class="robot" data-robot="yellow"></span></span><span class="nm">Analysts</span></button>
+        <button class="rs" data-i="3" role="tab"><span class="robot" data-robot="purple"></span><span class="nm">Inventory</span></button>
+        <button class="rs" data-i="4" role="tab"><span class="robot" data-robot="orange"></span><span class="nm">Product Lead</span></button>
+        <button class="rs" data-i="5" role="tab"><span class="robot" data-robot="original"></span><span class="nm">Brief</span></button>
+        <button class="rs" data-i="6" role="tab"><span class="ico">✓</span><span class="nm">I decide</span></button>
+      </div>
+      <div class="run-track"><div class="run-fill" id="runFill"></div></div>
+      <div class="run-cap" aria-live="polite">
+        <div class="run-k" id="runK"></div>
+        <div class="run-t" id="runT"></div>
+        <p id="runP"></p>
+      </div>
+      <div class="run-ctl"><button id="runPlay" class="play-btn"><span class="pi" aria-hidden="true">▶</span><span class="pl">Watch a run</span></button><span class="hint" id="runHint">About 25 seconds. You can also click any step.</span></div>
+    </div>
+
+    <details class="guard"><summary>Guardrails <span class="hint">5 rules the agents can't break</span></summary>
+      <div class="body flat"><ul>
+        <li><strong>Read-only on Amazon.</strong> No agent can change prices, listings, inventory or orders, refund, or contact customers.</li>
+        <li><strong>No invented numbers.</strong> Code rejects any finding that quotes a number the agent wasn't given.</li>
+        <li><strong>Fixed answers.</strong> Each agent picks from its own list of allowed calls.</li>
+        <li><strong>One retry, then reject.</strong> Bad output gets one repair attempt, then it's rejected and logged.</li>
+        <li><strong>Survives failure.</strong> A crashed agent is logged and the run keeps going.</li>
+      </ul></div></details>
+
+    <div class="label">Screenshots</div>
+    <div class="shots">
+      <a class="shot" href="../agent-map.png"><img src="../agent-map.png" alt="Agent map: NAB amp data flows to three analysts, the Inventory Advisor, checks, the Product Lead, the Orchestrator, then me" loading="lazy"><span>Agent map</span></a>
+      <a class="shot" href="../brief.png"><img src="../brief.png" alt="Brief page: the daily brief and one decision card per product" loading="lazy"><span>Brief</span></a>
+      <a class="shot" href="../agents.png"><img src="../agents.png" alt="Agents page: each agent with its job and last-run status" loading="lazy"><span>Agents</span></a>
+    </div>
+  </div>
+</section>
+<section id="stepin">
+  <div class="wrap">
+    <h2>Where I step in</h2>
+    <p class="sub">The agents check every product without skipping steps. They can't tell when the data itself is wrong.</p>
+
+    <div class="big-num">
+      <div><div class="n">33</div><div class="l">decisions on live data</div></div>
+      <div><div class="n">30</div><div class="l">accepted</div></div>
+      <div><div class="n">3</div><div class="l">modified, all bad data</div></div>
+    </div>
+
+    <details><summary><span class="tag">Fixed</span>Face wash showed a $7.20 loss per sale</summary>
+      <div class="body flat"><p>I knew from selling it that was wrong. The Buy Box price we pull left out a $9 buyer-paid shipping charge, so the agents saw $12.11 instead of $21.11. I fixed the data pipeline. It now shows about +$0.35 a sale, close to my own estimate.</p></div></details>
+    <details><summary><span class="tag">Wrong input</span>Chips showed 82% ROI</summary>
+      <div class="body flat"><p>My cost sheet said $2.99 instead of $5.98. I corrected it, and the next run flipped the product to Drop.</p></div></details>
+    <details><summary><span class="tag">Stale data</span>A stalled sales sync read as current</summary>
+      <div class="body flat"><p>The Operations Monitor treated weeks-old sales data as up to date. I caught it and corrected the card.</p></div></details>
+
+    <div class="label">More</div>
+    <details><summary>Testing how it fails</summary>
+      <div class="body flat"><p>9 failure scenarios based on problems we've had, like a missing cost, a supplier stockout, a crashed agent and a sales spike. The first round found 3 bugs in my own checks. I fixed them, and all 9 pass. When my API credits ran out mid-run, it still finished with plain warnings.</p></div></details>
+    <details class="warn"><summary>Honest limits</summary>
+      <div class="body flat"><ul>
+        <li>Built in late November, so it's new.</li>
+        <li>Sales trends and FBA stock aren't wired in yet.</li>
+        <li>Shipment problems and FBM stock come from files I fill in.</li>
+        <li>No schedule. It runs when I press a button.</li>
+      </ul></div></details>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    Nathaniel York · <a href="mailto:nathanieldyork@gmail.com">nathanieldyork@gmail.com</a> · <a href="https://www.linkedin.com/in/nathaniel-york-72a674301/" target="_blank" rel="noopener">LinkedIn</a> · <a href="../Nathaniel_York_Resume.pdf">Resume</a>
+  </div>
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <span class="lb-cap" id="lbCap"></span>
+  <button class="lb-close" id="lbClose" aria-label="Close screenshot">✕ Close</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous screenshot">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next screenshot">›</button>
+</div>
+<script>
+// Pixel robots copied from nab-daily-agent/ui/agents.html
+// ---------- Pixel robots (from the design package: robots/robot.js) ----------
+// 22x18 body grid; eyes are drawn per state so they can move.
+const ROBOT_GRID = [
+  "...oooooooooooooooo...", "..ossssbbbbbbbbbbbbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..",
+  "eoooossbbkkkkkkkkkbooe", "foooossbbkkkkkkkkkboof", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..",
+  "..ossssbbkkkkkkkkkbo..", "..ossssbbbbbbbbbbbbo..", "...oooooooooooooooo...", ".....ododddddddo......",
+  ".....odossbbbbbo......", ".....odossbbbbbo......", ".....ooossbbbbbo......", ".......osoobbboo......",
+  ".......osddobbddo.....", "........oooooooo......"
+];
+const ROBOT_PALETTES = {
+  original: ['#EAE4D2', '#D6CFBC', '#B4AE9E', '#64D6EE', '#5AC1D5'], green: ['#86EFAC', '#4ADE80', '#22A55A', '#ECFDF5', '#BBF7D0'],
+  blue: ['#93C5FD', '#60A5FA', '#3B7BD6', '#FDE68A', '#FBBF24'], purple: ['#C4B5FD', '#A78BFA', '#7C5CD6', '#86EFAC', '#4ADE80'],
+  orange: ['#FDBA74', '#FB923C', '#D9692A', '#E0F2FE', '#93C5FD'], yellow: ['#FDE68A', '#FACC15', '#C99A0E', '#F472B6', '#DB2777']
+};
+const EYES = {
+  center: [[11, 4, 2, 3], [15, 4, 2, 3]], left: [[10, 4, 2, 3], [14, 4, 2, 3]], right: [[12, 4, 2, 3], [16, 4, 2, 3]],
+  blink: [[11, 6, 2, 1], [15, 6, 2, 1]], sleepy: [[11, 5, 2, 1], [15, 5, 2, 1]],
+  x: [[10, 4, 1, 1], [12, 4, 1, 1], [11, 5, 1, 1], [10, 6, 1, 1], [12, 6, 1, 1], [14, 4, 1, 1], [16, 4, 1, 1], [15, 5, 1, 1], [14, 6, 1, 1], [16, 6, 1, 1]]
+};
+const ANTENNA = [[0, 4, 1, 1], [21, 4, 1, 1]];
+const ANTENNA_FULL = [[0, 4, 1, 2], [21, 4, 1, 2]];
+// Walk cycle: 4 frames (19 rows; row 0 is headroom for the bob). dy = how far the head moved.
+const WALK_FRAMES = [{"dy": 0, "grid": ["......................", "...oooooooooooooooo...", "..ossssbbbbbbbbbbbbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "eoooossbbkkkkkkkkkbooe", "foooossbbkkkkkkkkkboof", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbbbbbbbbbbbo..", "...oooooooooooooooo...", ".....ododddddddo......", ".....odossbbbbbo......", ".....odossbbbbbo......", ".....ooossbbbbbo......", ".......osoobbboo......", ".......osddobbddo.....", "........oooooooo......"]}, {"dy": -1, "grid": ["...oooooooooooooooo...", "..ossssbbbbbbbbbbbbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "eoooossbbkkkkkkkkkbooe", "foooossbbkkkkkkkkkboof", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbbbbbbbbbbbo..", "...oooooooooooooooo...", ".....ododddddddo......", ".....odossbbbbbo......", ".....ooossbbbbbo......", ".......ossbbbbbo......", ".......osoobbboo......", ".......osddobbbo......", "........oooobbddo.....", "...........oooooo....."]}, {"dy": 0, "grid": ["......................", "...oooooooooooooooo...", "..ossssbbbbbbbbbbbbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "eoooossbbkkkkkkkkkbooe", "foooossbbkkkkkkkkkboof", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbbbbbbbbbbbo..", "...oooooooooooooooo...", ".....ododddddddo......", ".....odossbbbbbo......", ".....odossbbbbbo......", ".....ooossbbbbbo......", ".......osoobbboo......", ".......osddobbddo.....", "........oooooooo......"]}, {"dy": -1, "grid": ["...oooooooooooooooo...", "..ossssbbbbbbbbbbbbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "eoooossbbkkkkkkkkkbooe", "foooossbbkkkkkkkkkboof", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbkkkkkkkkkbo..", "..ossssbbbbbbbbbbbbo..", "...oooooooooooooooo...", ".....ododddddddo......", ".....odossbbbbbo......", ".....odossbbbbbo......", ".....odossbbbbbo......", ".....ooosoobbboo......", ".......osddobbddo.....", ".......osddoooooo.....", "........ooo..........."]}];
+
+const rects = (list, fill) => list.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`).join('');
+function gridRects(grid, c) {
+  let r = '';
+  grid.forEach((row, y) => {
+    for (let x = 0; x < row.length;) {
+      const ch = row[x]; let w = 1;
+      while (row[x + w] === ch) w++;
+      if (ch !== '.') r += `<rect x="${x}" y="${y}" width="${w}" height="1" fill="${c[ch]}"/>`;
+      x += w;
+    }
+  });
+  return r;
+}
+const robotCache = {};
+// state: idle | working (walk) | thinking | waiting | failed. offset: seconds into the loop, so side-by-side robots aren't in sync.
+function robotSVG(color = 'original', state = 'idle', title = '', offset = 0) {
+  const key = `${color}|${state}|${title}|${offset}`;
+  if (robotCache[key]) return robotCache[key];
+  const dl = offset ? ` style="animation-delay:-${offset}s"` : '';
+  const p = ROBOT_PALETTES[color] || ROBOT_PALETTES.original;
+  const c = { o: '#000', k: '#252525', b: p[0], s: p[1], d: p[2], e: p[3], f: p[4] };
+  const a11y = title ? `role="img" aria-label="${title}"` : 'aria-hidden="true"';
+  const n = `nr-${color}-`;
+  const open = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1 22 19" shape-rendering="crispEdges" ${a11y}>`;
+  let out;
+  if (state === 'failed') {
+    out = open + gridRects(ROBOT_GRID, c) + rects(EYES.x, '#F87171') + rects(ANTENNA_FULL, '#F87171') + '</svg>';
+  } else if (state === 'working') {
+    const eyes = dy => rects(EYES.right.map(([x, y, w, h]) => [x, y + 1 + dy, w, h]), p[3]);
+    const css = `<style>
+.${n}w{opacity:0;animation:.64s steps(1) infinite}
+.${n}w1{animation-name:${n}w1}.${n}w2{animation-name:${n}w2}.${n}w3{animation-name:${n}w3}.${n}w4{animation-name:${n}w4}
+@keyframes ${n}w1{0%{opacity:1}25%{opacity:0}}
+@keyframes ${n}w2{0%{opacity:0}25%{opacity:1}50%{opacity:0}}
+@keyframes ${n}w3{0%{opacity:0}50%{opacity:1}75%{opacity:0}}
+@keyframes ${n}w4{0%{opacity:0}75%{opacity:1}}
+.${n}wa{animation:${n}wa .64s steps(1) infinite}
+@keyframes ${n}wa{0%{fill:${p[3]}}50%{fill:#FFFFFF}}
+@media (prefers-reduced-motion:reduce){.${n}w,.${n}wa{animation:none}.${n}w1{opacity:1}}
+</style>`;
+    const layers = WALK_FRAMES.map((f, i) => `<g class="${n}w ${n}w${i + 1}"${dl}>${gridRects(f.grid, c)}${eyes(f.dy)}` +
+      ANTENNA.map(([x, y, w, h]) => `<rect class="${n}wa" x="${x}" y="${y + 1 + f.dy}" width="${w}" height="${h}" fill="${p[3]}"${dl}/>`).join('') + '</g>').join('');
+    out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 19" shape-rendering="crispEdges" ${a11y}>` + css + layers + '</svg>';
+  } else if (state === 'thinking') {
+    const css = `<style>
+.${n}r{animation:${n}bob .6s steps(1) infinite}
+.${n}f{opacity:0;animation-duration:2.4s;animation-timing-function:steps(1);animation-iteration-count:infinite}
+.${n}c{animation-name:${n}c}.${n}l{animation-name:${n}l}.${n}rt{animation-name:${n}rt}.${n}bl{animation-name:${n}bl}
+.${n}ant{animation:${n}ant .6s steps(1) infinite}
+@keyframes ${n}bob{0%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+@keyframes ${n}c{0%{opacity:1}25%{opacity:0}70%{opacity:1}88%{opacity:0}94%{opacity:1}}
+@keyframes ${n}l{0%{opacity:0}25%{opacity:1}45%{opacity:0}}
+@keyframes ${n}rt{0%{opacity:0}45%{opacity:1}70%{opacity:0}}
+@keyframes ${n}bl{0%{opacity:0}88%{opacity:1}94%{opacity:0}}
+@keyframes ${n}ant{0%{fill:${p[3]}}50%{fill:#FFFFFF}}
+@media (prefers-reduced-motion:reduce){.${n}r,.${n}f,.${n}ant{animation:none}.${n}c{opacity:1}}
+</style>`;
+    out = open + css + `<g class="${n}r"${dl}>` + gridRects(ROBOT_GRID, c) +
+      `<g class="${n}f ${n}c"${dl}>${rects(EYES.center, p[3])}</g>` +
+      `<g class="${n}f ${n}l"${dl}>${rects(EYES.left, p[3])}</g>` +
+      `<g class="${n}f ${n}rt"${dl}>${rects(EYES.right, p[3])}</g>` +
+      `<g class="${n}f ${n}bl"${dl}>${rects(EYES.blink, p[3])}</g>` +
+      ANTENNA.map(([x, y, w, h]) => `<rect class="${n}ant" x="${x}" y="${y}" width="${w}" height="${h}" fill="${p[3]}"${dl}/>`).join('') + '</g></svg>';
+  } else if (state === 'waiting') {
+    const css = `<style>
+.${n}wf{opacity:0;animation-duration:3.2s;animation-timing-function:steps(1);animation-iteration-count:infinite}
+.${n}ws{animation-name:${n}ws}.${n}wb{animation-name:${n}wb}
+@keyframes ${n}ws{0%{opacity:1}85%{opacity:0}92%{opacity:1}}
+@keyframes ${n}wb{0%{opacity:0}85%{opacity:1}92%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.${n}wf{animation:none}.${n}ws{opacity:1}}
+</style>`;
+    out = open + css + gridRects(ROBOT_GRID, c) + `<g class="${n}wf ${n}ws"${dl}>${rects(EYES.sleepy, p[3])}</g>` +
+      `<g class="${n}wf ${n}wb"${dl}>${rects([[11, 6, 2, 1], [15, 6, 2, 1]], '#3a3a3a')}</g>` + rects(ANTENNA_FULL, p[2]) + '</svg>';
+  } else {
+    out = open + gridRects(ROBOT_GRID, c) + rects(EYES.center, p[3]) + '</svg>';
+  }
+  return (robotCache[key] = out);
+}
+document.querySelectorAll('[data-robot]').forEach(el => { el.innerHTML = robotSVG(el.dataset.robot); });
+
+// "How a run works" walkthrough: starts paused, plays once through, then offers Replay.
+(function(){
+  const STEPS = [
+    ['Snapshot', 'Code pulls each product\'s data from NAB amp (read-only), plus my cost, product and issue files.'],
+    ['Math in code', 'Profit, ROI, days of stock and restock quantity are computed in code. The model never does arithmetic.'],
+    ['Three analysts in parallel', 'Profit, Sales and Operations each review every product at the same time.'],
+    ['Inventory Advisor', 'Reads their findings and suggests restock, hold, drop or investigate.'],
+    ['Product Lead', 'Merges every finding into one card per product, with one action and one next step.'],
+    ['Daily brief', 'The Orchestrator ranks the cards by money and urgency and writes a short brief.'],
+    ['I decide', 'I accept, reject or modify each card with a reason. The agents read my decisions on the next run.']
+  ];
+  const btns = [...document.querySelectorAll('.rs')];
+  const k = document.getElementById('runK'), t = document.getElementById('runT'); let p = document.getElementById('runP');
+  const fill = document.getElementById('runFill'), play = document.getElementById('runPlay'), hint = document.getElementById('runHint');
+  const pi = play.querySelector('.pi'), pl = play.querySelector('.pl');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = -1, timer = null;
+  function robotsIn(b, state){ b.querySelectorAll('.robot').forEach(r => { r.innerHTML = robotSVG(r.dataset.robot, state); }); }
+  function caption(kk, tt, pp){
+    k.textContent = kk; t.textContent = tt;
+    const np = p.cloneNode(); np.id = 'runP'; np.textContent = pp; p.replaceWith(np); p = np;
+  }
+  function setBtn(icon, label){ pi.textContent = icon; pl.textContent = label; }
+  function show(n){
+    i = n;
+    btns.forEach((b, j) => {
+      b.classList.toggle('on', j === n); b.classList.toggle('done', j < n);
+      b.setAttribute('aria-selected', j === n);
+      robotsIn(b, j === n && timer && !reduced ? 'working' : 'idle');
+    });
+    caption('Step ' + (n + 1) + ' of ' + STEPS.length, STEPS[n][0], STEPS[n][1]);
+    fill.style.width = ((n + 1) / STEPS.length * 100) + '%';
+  }
+  function stop(){
+    clearInterval(timer); timer = null; play.classList.remove('playing');
+    if (i >= STEPS.length - 1) { setBtn('↻', 'Replay'); hint.textContent = 'That\'s one full run. Click any step to look again.'; }
+    else if (i >= 0) { setBtn('▶', 'Continue'); hint.textContent = 'Paused. Click any step to jump to it.'; }
+    if (i >= 0) robotsIn(btns[i], 'idle');
+  }
+  function step(){ if (i >= STEPS.length - 1) { stop(); return; } show(i + 1); }
+  function start(){
+    play.classList.add('started', 'playing'); setBtn('❚❚', 'Pause'); hint.textContent = 'Watching a run…';
+    if (i >= STEPS.length - 1) i = -1;
+    timer = setInterval(step, 3500);
+    show(i + 1);
+  }
+  play.addEventListener('click', () => timer ? stop() : start());
+  btns.forEach((b, j) => b.addEventListener('click', () => { if (timer) { clearInterval(timer); timer = null; } play.classList.add('started'); show(j); stop(); }));
+  // Starting state: nothing highlighted, an invitation to press play.
+  caption('7 steps', 'Watch how one run works', 'Press play to follow a run from raw data to my decision, one step at a time.');
+  btns.forEach(b => robotsIn(b, 'idle'));
+})();
+
+// Robots walk while their card is hovered or open.
+document.querySelectorAll('.agents details').forEach(d => {
+  const r = d.querySelector('.robot'); const c = r.dataset.robot;
+  const set = () => { r.innerHTML = robotSVG(c, (d.matches(':hover') || d.open) ? 'working' : 'idle'); };
+  d.addEventListener('mouseenter', set); d.addEventListener('mouseleave', set); d.addEventListener('toggle', set);
+});
+
+// Screenshot viewer: opens over the page; close with the button, Esc, or a click outside.
+(function(){
+  const shots = [...document.querySelectorAll('a.shot')];
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+  let cur = 0, last = null;
+  function show(n){ cur = (n + shots.length) % shots.length; const a = shots[cur]; img.src = a.getAttribute('href'); img.alt = a.querySelector('img').alt; cap.textContent = a.querySelector('span').textContent + '  ·  ' + (cur + 1) + ' of ' + shots.length; }
+  function open(n){ last = document.activeElement; show(n); lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbClose').focus(); }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow = ''; if (last) last.focus(); }
+  shots.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); open(i); }));
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+})();
+</script>
+</body>
+</html>
