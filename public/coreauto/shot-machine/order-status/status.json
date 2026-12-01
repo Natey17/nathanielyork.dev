@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T20:07:37.100Z",
+ "updatedAt": "2026-12-01T20:31:12.952Z",
  "simulated": false,
  "slug": "order-status",
  "test": "Order status replies check",
@@ -8,7 +8,7 @@
  "stage": "reading-replies",
  "stageLabel": "Reading replies",
  "counts": {
-  "emailsSent": 13,
+  "emailsSent": 16,
   "replies": 1,
   "answers": 1,
   "optOuts": 0,
@@ -23,14 +23,14 @@
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "13 emails sent, 1 reply so far, and it was a real answer that points to order status emails taking time. One answer is far too few to conclude anything.",
+ "managerNote": "16 emails sent so far, with 10 more waiting to send. 1 reply has come in, and it was a real answer. That is far too few to conclude anything.",
  "nextStep": {
-  "summary": "Keep reading replies and approve the next daily batch of about 15 new store owners to get more answers. No ad spend, since we only have 1 answer.",
-  "waitingOnNate": true
+  "summary": "Keep sending the daily batches as planned and keep ads on hold. Re-read the counts tomorrow. We need at least 5 answers before the evidence-against rule can apply, and at least 3 yes answers for evidence-for.",
+  "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 9.6882,
+  "tokensUsd": 10.2225,
   "tokenCapUsd": 30
  },
  "history": [
@@ -51,6 +51,13 @@
   {
    "date": "2026-12-01",
    "sent": 13,
+   "replies": 1,
+   "answers": 1,
+   "signalYes": 1
+  },
+  {
+   "date": "2026-12-01",
+   "sent": 16,
    "replies": 1,
    "answers": 1,
    "signalYes": 1

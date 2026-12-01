@@ -9,10 +9,10 @@
    "statusUrl": "/coreauto/shot-machine/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-01T20:07:28.805Z",
+   "updatedAt": "2026-12-01T20:31:06.836Z",
    "simulated": false,
    "decideBy": "2026-12-08",
-   "headline": "32 emailed, 0 answered, 0 say costs get missed",
+   "headline": "35 emailed, 0 answered, 0 say costs get missed",
    "health": {
     "status": "needs-attention",
     "label": "needs attention",
@@ -22,7 +22,7 @@
      "due": "2026-12-04",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-01T20:13:12.195Z",
+    "checkedAt": "2026-12-01T20:31:12.996Z",
     "openIssues": 1
    }
   },
@@ -35,24 +35,24 @@
    "statusUrl": "/coreauto/shot-machine/order-status/status.json",
    "stage": "reading-replies",
    "stageLabel": "Reading replies",
-   "updatedAt": "2026-12-01T20:07:37.100Z",
+   "updatedAt": "2026-12-01T20:31:12.952Z",
    "simulated": false,
    "decideBy": "2026-12-09",
-   "headline": "13 emailed, 1 answered, 1 say it's a real time sink",
+   "headline": "16 emailed, 1 answered, 1 say it's a real time sink",
    "health": {
     "status": "needs-attention",
     "label": "needs attention",
     "decideBy": "2026-12-09",
     "nextMilestone": {
-     "label": "First 15 emails sent",
-     "due": "2026-12-02",
-     "state": "due-soon"
+     "label": "5 answers (enough to call it against)",
+     "due": "2026-12-09",
+     "state": "upcoming"
     },
-    "checkedAt": "2026-12-01T20:13:12.195Z",
+    "checkedAt": "2026-12-01T20:31:12.996Z",
     "openIssues": 1
    }
   }
  ],
- "updatedAt": "2026-12-01T20:07:37.101Z",
- "trackerCheckedAt": "2026-12-01T20:13:12.195Z"
+ "updatedAt": "2026-12-01T20:31:12.953Z",
+ "trackerCheckedAt": "2026-12-01T20:31:12.996Z"
 }
