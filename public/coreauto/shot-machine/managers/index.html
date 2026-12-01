@@ -205,44 +205,70 @@
     section { padding: 44px 0; }
   }
   body .wrap { max-width: 1100px; }
-  .mgr-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
-  .mgr { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-  .mgr-head { display: flex; align-items: flex-start; gap: 14px; }
-  .mgr-head .robot { width: 48px; height: 41px; }
-  .mgr-head h2 { font-size: 20px; margin: 0 0 4px; }
-  .mgr-idea { font-size: 14px; color: var(--text-2); margin: 0; }
-  .mgr-tags { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .mgr-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .mgr { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; color: var(--text); transition: border-color .2s, transform .2s, background .2s; }
+  .mgr:hover { border-color: var(--flow); background: #121614; transform: translateY(-3px); }
+  .mgr:focus-visible { outline: 2px solid var(--ok); outline-offset: 3px; }
+  .mgr-head { display: flex; align-items: center; gap: 12px; }
+  .mgr-head .robot { width: 44px; height: 38px; }
+  .mgr-head h2 { font-size: 18px; margin: 0; flex: 1 1 auto; min-width: 0; }
+  .model { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .model .k { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .model .what { color: var(--text); font-size: 15px; line-height: 1.45; margin: 0 0 8px; }
+  .model .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--text-2); }
+  .model .meta b { color: var(--text); font-weight: 600; }
+  .sum { display: flex; gap: 18px; align-items: baseline; }
+  .sum div b { display: block; font-family: var(--head); font-size: 24px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .sum div span { font-size: 12px; color: var(--muted); }
+  .mgr-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+  .mgr-bottom .go { color: var(--ok); font-weight: 500; }
   .pill { font-family: var(--mono); font-size: 11px; padding: 2px 9px; border-radius: 99px; white-space: nowrap; color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn-line); }
   .pill.for { color: var(--ok); background: #102017; border-color: var(--flow); }
   .pill.quiet { color: var(--muted); background: transparent; border-color: var(--border); }
   .pill.sim { color: #C4B5FD; background: #1c1630; border-color: #3b2f63; }
-  .mgr-method { font-size: 14px; color: var(--muted); margin: 12px 0 4px; }
-  .mgr-q { color: var(--text); font-weight: 500; margin: 4px 0 12px; }
-  .mgr-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .pill.bad { color: #FCA5A5; background: #2a1010; border-color: #5a2020; }
-  .mgr-track { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--muted); margin: 0 0 10px; }
-  .mgr-stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-  .mgr-stats b { display: block; font-family: var(--head); font-size: 24px; color: var(--text); font-variant-numeric: tabular-nums; }
-  .mgr-stats span { font-size: 12px; color: var(--muted); line-height: 1.3; }
-  .mgr-tools { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); margin: 14px 0 4px; }
-  .mgr-tools i { display: block; height: 100%; }
-  .mgr-small { font-size: 12px; color: var(--muted); margin: 6px 0; }
-  .mgr-note { display: grid; grid-template-columns: 70px 1fr; gap: 10px; margin-top: 10px; font-size: 14px; color: var(--text-2); line-height: 1.5; }
-  .mgr-note .k { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 2px; text-transform: uppercase; letter-spacing: .05em; }
-  .mgr-foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .mgr-empty { color: var(--muted); }
-  @media (max-width: 860px) { .mgr-list { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) { .mgr-head { flex-wrap: wrap; } .mgr-tags { margin-left: 0; justify-content: flex-start; } }
+
+  /* Popup */
+  dialog.pop { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--border); border-radius: 18px; background: var(--card); color: var(--text); box-shadow: 0 24px 70px rgba(0,0,0,.6); }
+  dialog.pop::backdrop { background: rgba(5,5,6,.78); backdrop-filter: blur(3px); }
+  dialog.pop[open] { animation: popIn .18s ease; }
+  @keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { dialog.pop[open] { animation: none; } .mgr { transition: none; } }
+  .pop-in { padding: 22px 22px 20px; }
+  .pop-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .pop-top .robot { width: 44px; height: 38px; }
+  .pop-top h2 { font-size: 22px; margin: 0; flex: 1 1 auto; }
+  .x { all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-2); font-size: 18px; flex: 0 0 auto; }
+  .x:hover { color: var(--text); border-color: #4a4a50; }
+  .x:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+  .pop .sec { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
+  .pop p { margin: 0 0 6px; font-size: 15px; }
+  .pop .q { color: var(--text); font-weight: 500; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 4px; }
+  .mgr-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .mgr-stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .mgr-stats b { display: block; font-family: var(--head); font-size: 22px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .mgr-stats span { font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .mgr-tools { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); margin: 12px 0 4px; }
+  .mgr-tools i { display: block; height: 100%; }
+  .mgr-small { font-size: 13px; color: var(--muted); margin: 6px 0; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; font-size: 14px; color: var(--text-2); }
+  .kv .k { color: var(--muted); }
+  .pop-foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  @media (max-width: 980px) { .mgr-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) { .mgr-list { grid-template-columns: 1fr; } .mgr-stats { grid-template-columns: repeat(2, 1fr); } .kv { grid-template-columns: 1fr; gap: 0 0; } .kv .k { margin-top: 8px; } }
 </style>
 </head>
 <body>
 <div class="topbar"><div class="wrap"><a class="back" href="../../">← Back to overview</a><span class="who">Nathaniel York</span></div></div>
 <main>
-<div class="page-head"><div class="wrap"><div class="kicker">Live experiment · Shot machine</div><h1>Business managers</h1><p>Each idea that earns a test gets its own AI business manager. Every morning it reads the results, writes a short note and proposes one next step. It can't send, reply or spend anything on its own. These numbers update daily, and they show counts only, never names.</p></div></div>
+<div class="page-head"><div class="wrap"><div class="kicker">Live experiment · Shot machine</div><h1>Business managers</h1><p>Each idea that earns a test gets its own AI business manager. Each one tests a real business idea by asking possible customers about the problem before anything gets built. Every morning the manager reads the results, writes a short note and proposes one next step. It can't send, reply or spend anything on its own. These numbers update daily, and they show counts only, never names.</p></div></div>
 <section>
   <div class="wrap">
     <div class="mgr-list" id="mgrs"><p class="mgr-empty">Loading…</p></div>
-    <p class="video-cap" style="margin-top:16px">How each manager works: a cheap model sorts the replies, rules I set before any results came in decide the stage, and a bigger model writes the note and next step. Anything that spends money or contacts people needs my approval first.</p>
+    <dialog class="pop" id="pop" aria-labelledby="pop-title"></dialog>
+    <p class="video-cap" style="margin-top:16px">Click a business for details. How each manager works: a cheap model sorts the replies, rules I set before any results came in decide the stage, and a bigger model writes the note and next step. Anything that spends money or contacts people needs my approval first.</p>
   </div>
 </section>
 </main>
@@ -372,57 +398,107 @@ const ago = iso => {
 const fmtDate = d => { const t = Date.parse(d + 'T12:00:00'); return t ? new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : d; };
 const num = v => (Number.isFinite(+v) ? String(+v) : '–');
 
-function panel(m, s, i) {
-  const p = el('article', 'mgr');
+// Business model for each idea (from the shot machine's idea list). The feed's own `model` wins if present.
+const MODELS = {
+  'profit-check': { offer: 'A dashboard that shows what each product really made after ads, fees, shipping and refunds', customer: 'Shopify stores that track profit by hand', price: '$19/month' },
+  'order-status': { offer: 'An inbox add-on that spots "where\'s my order?" emails and drafts a reply with live tracking', customer: 'Small online stores', price: '$15/month' },
+  'returns-desk': { offer: 'A self-serve returns portal that makes labels, tracks each return and shows if it went back in stock', customer: 'Small Shopify clothing stores', price: '$29/month' }
+};
+const modelOf = m => (m.model && m.model.offer) ? m.model : (MODELS[m.slug] || { offer: m.idea ? m.idea[0].toUpperCase() + m.idea.slice(1) : '' });
+const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const robotEl = i => { const b = el('span', 'robot'); const c = ROBOT_ORDER[i % ROBOT_ORDER.length]; b.innerHTML = robotSVG(c, motion ? 'working' : 'idle', '', i * 0.3); return b; };
+const healthPill = h => h && h.label ? el('span', 'pill ' + ({ 'on-track': 'for', 'off-track': 'bad' }[h.status] || ''), h.label) : null;
+const stagePill = (m, s) => { const st = (s && s.stage) || m.stage; return el('span', 'pill ' + (STAGE_CLASS[st] || 'quiet'), (s && s.stageLabel) || m.stageLabel || 'Unknown'); };
+const signal = c => ({ yes: c.signalYes ?? c.missesCosts ?? 0, share: c.signalShare ?? c.missesCostsShare ?? 0, label: c.signalLabel || 'say costs get missed' });
+
+function modelBox(md) {
+  const box = el('div', 'model');
+  box.append(el('div', 'k', 'Business model'), el('p', 'what', md.offer));
+  const meta = el('div', 'meta');
+  const add = (k, v) => { if (!v) return; const sp = el('span'); sp.append(k + ' ', el('b', null, v)); meta.append(sp); };
+  add('For', md.customer); add('Planned price', md.price);
+  if (meta.childNodes.length) box.append(meta);
+  return box;
+}
+
+function card(m, s, i, open) {
+  const p = el('button', 'mgr'); p.type = 'button';
+  p.setAttribute('aria-haspopup', 'dialog');
   const head = el('div', 'mgr-head');
-  const bot = el('span', 'robot'); bot.dataset.robot = ROBOT_ORDER[i % ROBOT_ORDER.length];
-  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  bot.innerHTML = robotSVG(bot.dataset.robot, motion ? 'working' : 'idle', '', i * 0.3);
-  const t = el('div'); t.append(el('h2', null, m.name || m.slug), el('p', 'mgr-idea', m.idea ? m.idea[0].toUpperCase() + m.idea.slice(1) : ''));
-  const tags = el('div', 'mgr-tags');
-  const stage = (s && s.stage) || m.stage, label = (s && s.stageLabel) || m.stageLabel || 'Unknown';
-  if ((s && s.simulated) || m.simulated) tags.append(el('span', 'pill sim', 'SIMULATED'));
-  tags.append(el('span', 'pill ' + (STAGE_CLASS[stage] || ''), label));
-  head.append(bot, t); p.append(head);
-  if (m.method) p.append(el('p', 'mgr-method', m.method));
-  if (!s) { const tr = el('div', 'mgr-track'); tr.append(...tags.childNodes); p.append(tr, el('p', 'mgr-small', m.headline || 'Live numbers unavailable right now.')); return p; }
-  if (s.question || m.question) p.append(el('p', 'mgr-q', s.question || m.question));
-  const h = m.health || {};
-  const track = el('div', 'mgr-track');
-  track.append(...tags.childNodes);
-  if (h.label) track.append(el('span', 'pill ' + ({ 'on-track': 'for', 'off-track': 'bad' }[h.status] || ''), h.label));
-  if (h.nextMilestone && h.nextMilestone.label) track.append(el('span', null, 'Next milestone: ' + h.nextMilestone.label + (h.nextMilestone.due ? ' by ' + fmtDate(h.nextMilestone.due) : '')));
-  const dby = s.decideBy || m.decideBy || h.decideBy;
-  if (dby) track.append(el('span', null, 'Decide by ' + fmtDate(dby)));
-  if (track.childNodes.length) p.append(track);
-  const c = s.counts || {};
-  const sigYes = c.signalYes ?? c.missesCosts ?? 0, sigShare = c.signalShare ?? c.missesCostsShare ?? 0, sigLabel = c.signalLabel || 'say costs get missed';
+  head.append(robotEl(i), el('h2', null, m.name || m.slug));
+  if ((s && s.simulated) || m.simulated) head.append(el('span', 'pill sim', 'SIMULATED'));
+  const hp = healthPill(m.health); if (hp) head.append(hp);
+  p.append(head, modelBox(modelOf(m)));
+  const c = (s && s.counts) || {};
+  const sum = el('div', 'sum');
+  const sg = signal(c);
+  [[c.emailsSent, 'emailed'], [c.answers, 'answered'], [sg.yes, 'confirm the problem']]
+    .forEach(([v, l]) => { const d = el('div'); d.append(el('b', null, num(v)), el('span', null, l)); sum.append(d); });
+  p.append(sum);
+  const bot = el('div', 'mgr-bottom');
+  const left = el('span'); left.append(stagePill(m, s));
+  const dby = (s && s.decideBy) || m.decideBy || (m.health && m.health.decideBy);
+  if (dby) left.append(' · Decide by ' + fmtDate(dby));
+  bot.append(left, el('span', 'go', 'Details →'));
+  p.append(bot);
+  p.addEventListener('click', () => open(m, s, i));
+  return p;
+}
+
+function fillPopup(dlg, m, s, i) {
+  const w = el('div', 'pop-in');
+  const top = el('div', 'pop-top');
+  const h = el('h2', null, m.name || m.slug); h.id = 'pop-title';
+  const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', () => dlg.close());
+  top.append(robotEl(i), h, x); w.append(top);
+  w.append(modelBox(modelOf(m)));
+  const pills = el('div', 'pills'); pills.style.marginTop = '14px';
+  if ((s && s.simulated) || m.simulated) pills.append(el('span', 'pill sim', 'SIMULATED'));
+  pills.append(stagePill(m, s)); const hp = healthPill(m.health); if (hp) pills.append(hp);
+  w.append(pills);
+  const sec = t => w.append(el('div', 'sec', t));
+  sec('What it is testing');
+  w.append(el('p', 'q', (s && s.question) || m.question || ''));
+  if (m.method) w.append(el('p', null, m.method + '.'));
+  if (!s) { w.append(el('p', 'mgr-small', m.headline || 'Live numbers unavailable right now.')); dlg.replaceChildren(w); return; }
+  const c = s.counts || {}; const sg = signal(c);
+  sec('Results so far');
   const stats = el('div', 'mgr-stats');
   [[c.emailsSent, 'emails sent'], [c.replies, 'replies'], [c.answers, 'answered'],
-   [c.answers ? num(sigYes) + ' (' + num(sigShare) + '%)' : num(sigYes), sigLabel]]
+   [c.answers ? num(sg.yes) + ' (' + num(sg.share) + '%)' : num(sg.yes), sg.label]]
     .forEach(([v, l]) => { const d = el('div'); d.append(el('b', null, typeof v === 'string' ? v : num(v)), el('span', null, l)); stats.append(d); });
-  p.append(stats);
+  w.append(stats);
   const tools = Object.entries((c.methods && Object.keys(c.methods).length ? c.methods : c.tools) || {}).filter(([, n]) => +n > 0);
   const total = tools.reduce((a, [, n]) => a + +n, 0);
   if (total) {
     const bar = el('div', 'mgr-tools');
     tools.forEach(([k, n]) => { const b = el('i'); b.title = k + ': ' + n; b.style.width = (+n / total * 100) + '%'; b.style.background = TOOL_COLORS[k] || '#8a8a90'; bar.append(b); });
-    p.append(bar, el('p', 'mgr-small', 'How they handle it now: ' + tools.map(([k, n]) => k + ' ' + n).join(' · ')));
+    w.append(bar, el('p', 'mgr-small', 'How they handle it now: ' + tools.map(([k, n]) => k + ' ' + n).join(' · ')));
   }
-  if (s.rule) p.append(el('p', 'mgr-small', 'Rule set before any results: ' + s.rule + '.'));
-  const note = (k, v) => { if (!v) return; const d = el('div', 'mgr-note'); d.append(el('span', 'k', k), el('span', null, v)); p.append(d); };
-  note('Manager', s.managerNote);
-  if (s.nextStep) note('Next', s.nextStep.summary + (s.nextStep.waitingOnNate ? ' (waiting on my OK)' : ''));
-  const foot = el('div', 'mgr-foot');
-  const sp = s.spend || {};
+  sec('Plan');
+  const kv = el('div', 'kv');
+  const row = (k, v) => { if (!v) return; kv.append(el('span', 'k', k), el('span', null, v)); };
+  const hl = m.health || {};
+  if (hl.nextMilestone && hl.nextMilestone.label) row('Next milestone', hl.nextMilestone.label + (hl.nextMilestone.due ? ' by ' + fmtDate(hl.nextMilestone.due) : ''));
+  const dby = s.decideBy || m.decideBy || hl.decideBy; if (dby) row('Decide by', fmtDate(dby));
+  if (s.rule) row('Rule (set first)', s.rule[0].toUpperCase() + s.rule.slice(1) + '.');
+  row('Manager note', s.managerNote);
+  if (s.nextStep) row('Next step', s.nextStep.summary + (s.nextStep.waitingOnNate ? ' (waiting on my OK)' : ''));
+  w.append(kv);
+  const foot = el('div', 'pop-foot'); const sp = s.spend || {};
   foot.append(el('span', null, 'Ads $' + num(sp.adsUsd) + ' · tokens $' + (Number.isFinite(+sp.tokensUsd) ? (+sp.tokensUsd).toFixed(2) : '–') + ' of $' + num(sp.tokenCapUsd) + ' (whole project) · day ' + num(c.daysSinceSend)),
               el('span', null, 'Updated ' + ago(s.updatedAt || m.updatedAt)));
-  p.append(foot);
-  return p;
+  w.append(foot);
+  dlg.replaceChildren(w);
 }
 
 (async () => {
   const box = document.getElementById('mgrs');
+  const dlg = document.getElementById('pop');
+  let opener = null;
+  const open = (m, s, i) => { opener = document.activeElement; fillPopup(dlg, m, s, i); dlg.showModal(); };
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { if (opener) opener.focus(); });
   try {
     const r = await fetch('/coreauto/shot-machine/managers.json?t=' + Date.now(), { cache: 'no-store' });
     const d = await r.json();
@@ -431,7 +507,7 @@ function panel(m, s, i) {
     const statuses = await Promise.all(list.map(m => okUrl(m.statusUrl)
       ? fetch(m.statusUrl + '?t=' + Date.now(), { cache: 'no-store' }).then(x => x.ok ? x.json() : null).catch(() => null)
       : Promise.resolve(null)));
-    box.replaceChildren(...list.map((m, i) => panel(m, statuses[i], i)));
+    box.replaceChildren(...list.map((m, i) => card(m, statuses[i], i, open)));
   } catch (e) {
     box.replaceChildren(el('p', 'mgr-empty', 'Live data unavailable right now.'));
   }
