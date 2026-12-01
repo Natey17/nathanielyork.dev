@@ -1,34 +1,36 @@
 {
- "updatedAt": "2026-12-01T09:53:09.058Z",
+ "updatedAt": "2026-12-01T20:07:37.100Z",
  "simulated": false,
  "slug": "order-status",
  "test": "Order status replies check",
  "question": "Do \"where's my order?\" emails eat real time for small store owners?",
  "method": "Cold email: ask small store owners how many order status emails they get and how they answer them",
- "stage": "waiting-on-replies",
- "stageLabel": "Waiting on replies",
+ "stage": "reading-replies",
+ "stageLabel": "Reading replies",
  "counts": {
   "emailsSent": 13,
-  "replies": 0,
-  "answers": 0,
+  "replies": 1,
+  "answers": 1,
   "optOuts": 0,
   "bounced": 0,
-  "signalYes": 0,
-  "signalShare": 0,
+  "signalYes": 1,
+  "signalShare": 100,
   "signalLabel": "say it's a real time sink",
-  "methods": {},
+  "methods": {
+   "saved-replies": 1
+  },
   "daysSinceSend": 0
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "13 emails have been sent so far, with 0 replies, 0 bounces and 0 opt-outs. It is too early to read anything into that.",
+ "managerNote": "13 emails sent, 1 reply so far, and it was a real answer that points to order status emails taking time. One answer is far too few to conclude anything.",
  "nextStep": {
-  "summary": "Keep the current approach: send the next daily batch for your approval and wait for replies. Don't change anything until more time has passed and some answers have come in.",
-  "waitingOnNate": false
+  "summary": "Keep reading replies and approve the next daily batch of about 15 new store owners to get more answers. No ad spend, since we only have 1 answer.",
+  "waitingOnNate": true
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 9.6683,
+  "tokensUsd": 9.6882,
   "tokenCapUsd": 30
  },
  "history": [
@@ -45,6 +47,13 @@
    "replies": 0,
    "answers": 0,
    "signalYes": 0
+  },
+  {
+   "date": "2026-12-01",
+   "sent": 13,
+   "replies": 1,
+   "answers": 1,
+   "signalYes": 1
   }
  ]
 }

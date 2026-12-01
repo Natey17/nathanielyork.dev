@@ -9,7 +9,7 @@
    "statusUrl": "/coreauto/shot-machine/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-01T09:53:04.291Z",
+   "updatedAt": "2026-12-01T20:07:28.805Z",
    "simulated": false,
    "decideBy": "2026-12-08",
    "headline": "32 emailed, 0 answered, 0 say costs get missed",
@@ -22,7 +22,7 @@
      "due": "2026-12-04",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-01T09:53:09.107Z",
+    "checkedAt": "2026-12-01T20:13:12.195Z",
     "openIssues": 1
    }
   },
@@ -33,12 +33,12 @@
    "question": "Do \"where's my order?\" emails eat real time for small store owners?",
    "method": "Cold email: ask small store owners how many order status emails they get and how they answer them",
    "statusUrl": "/coreauto/shot-machine/order-status/status.json",
-   "stage": "waiting-on-replies",
-   "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-01T09:53:09.058Z",
+   "stage": "reading-replies",
+   "stageLabel": "Reading replies",
+   "updatedAt": "2026-12-01T20:07:37.100Z",
    "simulated": false,
    "decideBy": "2026-12-09",
-   "headline": "13 emailed, 0 answered, 0 say it's a real time sink",
+   "headline": "13 emailed, 1 answered, 1 say it's a real time sink",
    "health": {
     "status": "needs-attention",
     "label": "needs attention",
@@ -48,11 +48,11 @@
      "due": "2026-12-02",
      "state": "due-soon"
     },
-    "checkedAt": "2026-12-01T09:53:09.107Z",
+    "checkedAt": "2026-12-01T20:13:12.195Z",
     "openIssues": 1
    }
   }
  ],
- "updatedAt": "2026-12-01T09:53:09.060Z",
- "trackerCheckedAt": "2026-12-01T09:53:09.107Z"
+ "updatedAt": "2026-12-01T20:07:37.101Z",
+ "trackerCheckedAt": "2026-12-01T20:13:12.195Z"
 }
