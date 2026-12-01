@@ -229,7 +229,7 @@
 <body>
 <div class="topbar"><div class="wrap"><a class="back" href="../">← Back to overview</a><span class="who">Nathaniel York</span></div></div>
 <main>
-<div class="page-head"><div class="wrap"><div class="kicker">AI agents</div><h1>Self-improving AI manager</h1><p>An AI manager runs a simulated copy of my Amazon store, built from my real products, costs and fees. A coach agent proposes one change to the manager's instructions at a time, and code decides whether it stays. Built and run in late November 2026 for $10.60.</p></div></div>
+<div class="page-head"><div class="wrap"><div class="kicker">AI agents</div><h1>Self-improving AI manager</h1><p>An AI manager runs a simulated copy of my Amazon store, built from my real products, costs and fees. A coach agent proposes one change to the manager's instructions at a time, and code decides whether it stays. Built and run in late November and early December 2026 for $16.04.</p></div></div>
 
 <section id="results">
   <div class="wrap">
@@ -282,6 +282,20 @@
   </div>
 </section>
 
+<section id="team">
+  <div class="wrap">
+    <h2>Giving the lessons to my real agent team</h2>
+    <p class="sub">Next I copied the rules the manager learned into a test copy of my actual agent team, the multi-agent system on Opus that helps run my store. My real team was left untouched.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th></th><th>Score</th><th>Dead stock</th><th>Spent on stock</th></tr>
+      <tr><td>My team, unchanged copy</td><td class="n">−$78</td><td class="n">$132</td><td class="n">about $406</td></tr>
+      <tr><td>My team + the learned rules</td><td class="n"><strong>−$37</strong></td><td class="n"><strong>$91</strong></td><td class="n">about $358</td></tr>
+    </table></div>
+    <p style="margin-top:14px">Both copies made nearly the same calls on what to restock. The one with the rules bought smaller amounts, like 10 instead of 12 or 3 instead of 8, and that left $41 less dead stock. It's the same thing that helped the small trained manager, so the lesson carried over to a bigger, different system.</p>
+    <p class="video-cap">One store, one run each, 3 simulated weeks. Runs swing about $97 per store, so this is a promising example, not proof. Both scores are negative because 3 weeks is too short for new stock to pay off, so the fair comparison is the two copies against each other. This test cost $5.44.</p>
+  </div>
+</section>
+
 <section id="learned">
   <div class="wrap">
     <h2>What I learned about agents</h2>
@@ -300,11 +314,12 @@
         <li><strong>The manager played to the end of the game</strong> in an early test, skipping restocks because the run was ending. I stopped showing it the run length.</li>
         <li><strong>Bugs I caught.</strong> An empty plan was once accepted as "do nothing" and silently skipped about 30% of weeks. API outages and a hung connection also broke some runs. Every affected run is kept and marked invalid, and they cost about $1 of the total.</li>
       </ul></div></details>
-    <details><summary>Cost <span class="hint">$10.60 of a $20 cap set in code</span></summary>
+    <details><summary>Cost <span class="hint">$16.04 of a $20 cap set in code</span></summary>
       <div class="body flat"><ul>
         <li>8 improvement rounds: about $5.93 (an Opus coach call was about $0.07)</li>
         <li>Baseline, noise check and the final check: about $2.42</li>
         <li>Sonnet comparison: $2.25</li>
+        <li>Agent team test: $5.44</li>
       </ul><p style="margin-top:10px">Nothing touched the real store or any Amazon account.</p></div></details>
   </div>
 </section>
