@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T07:51:45.859Z",
+ "updatedAt": "2026-12-01T09:53:09.058Z",
  "simulated": false,
  "slug": "order-status",
  "test": "Order status replies check",
@@ -8,7 +8,7 @@
  "stage": "waiting-on-replies",
  "stageLabel": "Waiting on replies",
  "counts": {
-  "emailsSent": 0,
+  "emailsSent": 13,
   "replies": 0,
   "answers": 0,
   "optOuts": 0,
@@ -21,20 +21,27 @@
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "No emails have gone out yet: 13 are waiting to send, 0 sent, 0 replies, 0 answers so far.",
+ "managerNote": "13 emails have been sent so far, with 0 replies, 0 bounces and 0 opt-outs. It is too early to read anything into that.",
  "nextStep": {
-  "summary": "Approve and send the 13 waiting emails as the first batch, then wait for replies. No spending and no changes to the method.",
+  "summary": "Keep the current approach: send the next daily batch for your approval and wait for replies. Don't change anything until more time has passed and some answers have come in.",
   "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 9.6501,
+  "tokensUsd": 9.6683,
   "tokenCapUsd": 30
  },
  "history": [
   {
    "date": "2026-12-01",
    "sent": 0,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-01",
+   "sent": 13,
    "replies": 0,
    "answers": 0,
    "signalYes": 0

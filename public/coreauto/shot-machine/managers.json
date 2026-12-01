@@ -9,10 +9,10 @@
    "statusUrl": "/coreauto/shot-machine/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-01T07:51:40.940Z",
+   "updatedAt": "2026-12-01T09:53:04.291Z",
    "simulated": false,
    "decideBy": "2026-12-08",
-   "headline": "21 emailed, 0 answered, 0 say costs get missed",
+   "headline": "32 emailed, 0 answered, 0 say costs get missed",
    "health": {
     "status": "needs-attention",
     "label": "needs attention",
@@ -22,7 +22,7 @@
      "due": "2026-12-04",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-01T07:51:45.904Z",
+    "checkedAt": "2026-12-01T09:53:09.107Z",
     "openIssues": 1
    }
   },
@@ -35,10 +35,10 @@
    "statusUrl": "/coreauto/shot-machine/order-status/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-01T07:51:45.859Z",
+   "updatedAt": "2026-12-01T09:53:09.058Z",
    "simulated": false,
    "decideBy": "2026-12-09",
-   "headline": "0 emailed, 0 answered, 0 say it's a real time sink",
+   "headline": "13 emailed, 0 answered, 0 say it's a real time sink",
    "health": {
     "status": "needs-attention",
     "label": "needs attention",
@@ -48,11 +48,11 @@
      "due": "2026-12-02",
      "state": "due-soon"
     },
-    "checkedAt": "2026-12-01T07:51:45.904Z",
+    "checkedAt": "2026-12-01T09:53:09.107Z",
     "openIssues": 1
    }
   }
  ],
- "updatedAt": "2026-12-01T07:51:45.861Z",
- "trackerCheckedAt": "2026-12-01T07:51:45.904Z"
+ "updatedAt": "2026-12-01T09:53:09.060Z",
+ "trackerCheckedAt": "2026-12-01T09:53:09.107Z"
 }
