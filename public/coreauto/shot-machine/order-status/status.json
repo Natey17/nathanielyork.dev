@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T20:31:12.952Z",
+ "updatedAt": "2026-12-01T20:48:33.625Z",
  "simulated": false,
  "slug": "order-status",
  "test": "Order status replies check",
@@ -23,14 +23,14 @@
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "16 emails sent so far, with 10 more waiting to send. 1 reply has come in, and it was a real answer. That is far too few to conclude anything.",
+ "managerNote": "16 emails sent, 1 reply so far, and that reply was an answer. One answer is far too small a sample to say anything yet; 10 more emails are waiting to send.",
  "nextStep": {
-  "summary": "Keep sending the daily batches as planned and keep ads on hold. Re-read the counts tomorrow. We need at least 5 answers before the evidence-against rule can apply, and at least 3 yes answers for evidence-for.",
+  "summary": "Keep going as is: send the next batch of about 10 emails for Nate's approval and keep reading replies. Too early to change anything.",
   "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 10.2225,
+  "tokensUsd": 10.3546,
   "tokenCapUsd": 30
  },
  "history": [
@@ -51,6 +51,13 @@
   {
    "date": "2026-12-01",
    "sent": 13,
+   "replies": 1,
+   "answers": 1,
+   "signalYes": 1
+  },
+  {
+   "date": "2026-12-01",
+   "sent": 16,
    "replies": 1,
    "answers": 1,
    "signalYes": 1

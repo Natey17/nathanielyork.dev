@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T20:31:06.836Z",
+ "updatedAt": "2026-12-01T20:48:27.769Z",
  "simulated": false,
  "slug": "profit-check",
  "test": "Profit per product check",
@@ -24,14 +24,14 @@
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say costs get missed",
  "decideBy": "2026-12-08",
- "managerNote": "35 emails sent so far, 11 more waiting to send. 0 real answers yet; 2 auto-replies don't count as answers. No bounces or opt-outs.",
+ "managerNote": "35 emails sent so far, with 11 more waiting to send. 0 real answers yet; 2 automated replies don't count as answers, so there is nothing to read.",
  "nextStep": {
-  "summary": "Keep going as is: approve the queued 11 emails and wait for real replies before changing anything. With 0 answers there is nothing to adjust yet.",
+  "summary": "Keep going as is: send the remaining queued emails after Nate's approval and wait for real answers before changing anything.",
   "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 10.2123,
+  "tokensUsd": 10.3448,
   "tokenCapUsd": 30
  },
  "history": [
@@ -59,6 +59,13 @@
   {
    "date": "2026-12-01",
    "sent": 32,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-01",
+   "sent": 35,
    "replies": 0,
    "answers": 0,
    "signalYes": 0

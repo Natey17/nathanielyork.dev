@@ -9,7 +9,7 @@
    "statusUrl": "/coreauto/shot-machine/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-01T20:31:06.836Z",
+   "updatedAt": "2026-12-01T20:48:27.769Z",
    "simulated": false,
    "decideBy": "2026-12-08",
    "headline": "35 emailed, 0 answered, 0 say costs get missed",
@@ -22,7 +22,7 @@
      "due": "2026-12-04",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-01T20:31:12.996Z",
+    "checkedAt": "2026-12-01T20:48:38.204Z",
     "openIssues": 1
    }
   },
@@ -35,7 +35,7 @@
    "statusUrl": "/coreauto/shot-machine/order-status/status.json",
    "stage": "reading-replies",
    "stageLabel": "Reading replies",
-   "updatedAt": "2026-12-01T20:31:12.952Z",
+   "updatedAt": "2026-12-01T20:48:33.625Z",
    "simulated": false,
    "decideBy": "2026-12-09",
    "headline": "16 emailed, 1 answered, 1 say it's a real time sink",
@@ -48,11 +48,37 @@
      "due": "2026-12-09",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-01T20:31:12.996Z",
+    "checkedAt": "2026-12-01T20:48:38.204Z",
+    "openIssues": 1
+   }
+  },
+  {
+   "slug": "returns-desk",
+   "name": "Returns handling check",
+   "idea": "returns desk for small apparel stores",
+   "question": "Do returns eat real time for small clothing stores?",
+   "method": "Cold email: ask small clothing store owners how many returns they handle and how",
+   "statusUrl": "/coreauto/shot-machine/returns-desk/status.json",
+   "stage": "waiting-on-replies",
+   "stageLabel": "Waiting on replies",
+   "updatedAt": "2026-12-01T20:48:38.155Z",
+   "simulated": false,
+   "decideBy": "2026-12-09",
+   "headline": "0 emailed, 0 answered, 0 say returns are a real time sink",
+   "health": {
+    "status": "needs-attention",
+    "label": "needs attention",
+    "decideBy": "2026-12-09",
+    "nextMilestone": {
+     "label": "First 10 emails sent",
+     "due": "2026-12-02",
+     "state": "due-soon"
+    },
+    "checkedAt": "2026-12-01T20:48:38.204Z",
     "openIssues": 1
    }
   }
  ],
- "updatedAt": "2026-12-01T20:31:12.953Z",
- "trackerCheckedAt": "2026-12-01T20:31:12.996Z"
+ "updatedAt": "2026-12-01T20:48:38.157Z",
+ "trackerCheckedAt": "2026-12-01T20:48:38.204Z"
 }
