@@ -14,16 +14,16 @@
    "decideBy": "2026-12-08",
    "headline": "35 emailed, 0 answered, 0 say costs get missed",
    "health": {
-    "status": "needs-attention",
-    "label": "needs attention",
+    "status": "on-track",
+    "label": "on track",
     "decideBy": "2026-12-08",
     "nextMilestone": {
      "label": "First real answer",
      "due": "2026-12-04",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-01T20:48:38.204Z",
-    "openIssues": 1
+    "checkedAt": "2026-12-01T20:49:10.469Z",
+    "openIssues": 0
    }
   },
   {
@@ -40,16 +40,16 @@
    "decideBy": "2026-12-09",
    "headline": "16 emailed, 1 answered, 1 say it's a real time sink",
    "health": {
-    "status": "needs-attention",
-    "label": "needs attention",
+    "status": "on-track",
+    "label": "on track",
     "decideBy": "2026-12-09",
     "nextMilestone": {
      "label": "5 answers (enough to call it against)",
      "due": "2026-12-09",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-01T20:48:38.204Z",
-    "openIssues": 1
+    "checkedAt": "2026-12-01T20:49:10.469Z",
+    "openIssues": 0
    }
   },
   {
@@ -66,19 +66,19 @@
    "decideBy": "2026-12-09",
    "headline": "0 emailed, 0 answered, 0 say returns are a real time sink",
    "health": {
-    "status": "needs-attention",
-    "label": "needs attention",
+    "status": "on-track",
+    "label": "on track",
     "decideBy": "2026-12-09",
     "nextMilestone": {
      "label": "First 10 emails sent",
      "due": "2026-12-02",
      "state": "due-soon"
     },
-    "checkedAt": "2026-12-01T20:48:38.204Z",
-    "openIssues": 1
+    "checkedAt": "2026-12-01T20:49:10.469Z",
+    "openIssues": 0
    }
   }
  ],
  "updatedAt": "2026-12-01T20:48:38.157Z",
- "trackerCheckedAt": "2026-12-01T20:48:38.204Z"
+ "trackerCheckedAt": "2026-12-01T20:49:10.469Z"
 }
