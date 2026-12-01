@@ -1,0 +1,17 @@
+{
+ "managers": [
+  {
+   "slug": "profit-check",
+   "name": "Profit per product check",
+   "idea": "Profit-per-product dashboard for small online stores",
+   "method": "Free check: emailed small store owners to ask how they track profit per product",
+   "statusUrl": "/coreauto/shot-machine/status.json",
+   "stage": "waiting-on-replies",
+   "stageLabel": "Waiting on replies",
+   "updatedAt": "2026-12-01T07:17:49.681Z",
+   "simulated": false,
+   "headline": "21 emailed, 0 answered, 0 say costs get missed"
+  }
+ ],
+ "updatedAt": "2026-12-01T07:17:49.681Z"
+}
