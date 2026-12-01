@@ -202,6 +202,26 @@
     .body { padding-left: 16px; }
     section { padding: 44px 0; }
   }
+
+.sm-dash { margin-top: 12px; padding: 12px; border: 1px solid var(--border, #2a2a2e); border-radius: 10px; background: color-mix(in srgb, var(--tile, #18181b) 70%, black); font-size: 13px; color: var(--text-2, #b4b4b9); }
+.sm-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sm-stage { font-family: var(--mono, monospace); font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--warn-bg, #2a2108); color: var(--warn, #FBBF24); border: 1px solid var(--warn-line, #4a3a10); }
+.sm-stage.for { background: color-mix(in srgb, var(--ok, #4ADE80) 15%, transparent); color: var(--ok, #4ADE80); border-color: color-mix(in srgb, var(--ok, #4ADE80) 40%, transparent); }
+.sm-stage.against, .sm-stage.inconclusive { background: transparent; color: var(--muted, #8a8a90); border-color: var(--border, #2a2a2e); }
+.sm-updated { font-family: var(--mono, monospace); font-size: 11px; color: var(--muted, #8a8a90); }
+.sm-q { margin: 8px 0; color: var(--text, #ededed); }
+.sm-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0; }
+.sm-stats div { display: flex; flex-direction: column; }
+.sm-stats b { font-family: var(--head, sans-serif); font-size: 20px; color: var(--text, #ededed); font-variant-numeric: tabular-nums; }
+.sm-stats span { font-size: 11px; color: var(--muted, #8a8a90); line-height: 1.3; }
+.sm-tools { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line, #1e1e21); margin: 6px 0 2px; }
+.sm-tools i { display: block; height: 100%; }
+.sm-tools-legend { font-size: 11px; color: var(--muted, #8a8a90); margin-bottom: 6px; }
+.sm-rule { font-size: 11px; color: var(--muted, #8a8a90); margin: 6px 0; }
+.sm-note { display: grid; grid-template-columns: 64px 1fr; gap: 8px; margin-top: 6px; line-height: 1.45; }
+.sm-label { font-family: var(--mono, monospace); font-size: 11px; color: var(--muted, #8a8a90); padding-top: 1px; }
+.sm-foot { margin-top: 8px; font-family: var(--mono, monospace); font-size: 11px; color: var(--muted, #8a8a90); }
+
 </style>
 </head>
 <body>
@@ -250,8 +270,25 @@
       <div class="kind">Live experiment</div>
       <h2>Shot machine</h2>
       <p>The $2,000 question, for real. Agents search for real demand, turn it into scored ideas, and test the best ones with small budgets. A checker agent questions the results before any more money goes in.</p>
-      <div class="metric">Fixed the scorer: 0 of 40 ideas strong yet · testing the best one for free first: 21 store owners emailed, waiting on replies · $0 on ads</div>
-      <span class="go">Results coming soon</span>
+      <div class="metric">0 of 40 ideas strong enough for ads yet, so I'm testing the best one for free first.</div>
+      <div class="sm-dash" id="sm-dash" aria-live="polite">
+        <div class="sm-row sm-top">
+          <span class="sm-stage" id="sm-stage">Loading…</span>
+          <span class="sm-updated" id="sm-updated"></span>
+        </div>
+        <div class="sm-q" id="sm-q"></div>
+        <div class="sm-stats">
+          <div><b id="sm-sent">–</b><span>emails sent</span></div>
+          <div><b id="sm-replies">–</b><span>replies</span></div>
+          <div><b id="sm-answers">–</b><span>answered</span></div>
+          <div><b id="sm-misses">–</b><span>say costs get missed</span></div>
+        </div>
+        <div class="sm-tools" id="sm-tools"></div>
+        <div class="sm-rule" id="sm-rule"></div>
+        <div class="sm-note"><span class="sm-label">Manager</span><span id="sm-note"></span></div>
+        <div class="sm-note"><span class="sm-label">Next</span><span id="sm-next"></span></div>
+        <div class="sm-foot" id="sm-foot"></div>
+      </div>
     </div>
     <a class="tile" href="projects/">
       <div class="icon logos"><img src="/kaleon-logo.png" alt=""><img src="/tracewell-icon.png" alt=""></div>
@@ -383,6 +420,47 @@ document.querySelectorAll('a.tile').forEach(t => {
   const set = st => rs.forEach(r => { r.innerHTML = robotSVG(r.dataset.robot, st); });
   t.addEventListener('mouseenter', () => set('working')); t.addEventListener('mouseleave', () => set('idle'));
 });
+</script>
+<script>
+(() => {
+  const URL = '/coreauto/shot-machine/status.json';
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const ago = iso => {
+    const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (m < 60) return `${m} min ago`;
+    const h = Math.round(m / 60);
+    return h < 36 ? `${h} h ago` : `${Math.round(h / 24)} days ago`;
+  };
+  const TOOL_COLORS = { app: '#60A5FA', spreadsheet: '#4ADE80', accountant: '#A78BFA', none: '#FBBF24', other: '#8a8a90', unclear: '#3a3a40' };
+  fetch(`${URL}?t=${Date.now()}`, { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(s => {
+      const st = $('sm-stage');
+      st.textContent = (s.simulated ? 'SIMULATED · ' : '') + s.stageLabel;
+      st.className = 'sm-stage ' + ({ 'evidence-for': 'for', 'evidence-against': 'against', inconclusive: 'inconclusive' }[s.stage] || '');
+      $('sm-updated').textContent = `Updated ${ago(s.updatedAt)}`;
+      $('sm-q').textContent = s.question;
+      const c = s.counts;
+      $('sm-sent').textContent = c.emailsSent;
+      $('sm-replies').textContent = c.replies;
+      $('sm-answers').textContent = c.answers;
+      $('sm-misses').textContent = c.answers ? `${c.missesCosts} (${c.missesCostsShare}%)` : c.missesCosts;
+      const tools = Object.entries(c.tools || {});
+      const total = tools.reduce((a, [, n]) => a + n, 0);
+      if (total) {
+        $('sm-tools').innerHTML = tools.map(([k, n]) => `<i title="${esc(k)}: ${+n}" style="width:${(n / total) * 100}%;background:${TOOL_COLORS[k] || '#8a8a90'}"></i>`).join('');
+        $('sm-tools').insertAdjacentHTML('afterend', `<div class="sm-tools-legend">How they track profit now: ${tools.map(([k, n]) => `${esc(k)} ${+n}`).join(' · ')}</div>`);
+      } else {
+        $('sm-tools').style.display = 'none';
+      }
+      $('sm-rule').textContent = `Rule set before any replies: ${s.rule}.`;
+      $('sm-note').textContent = s.managerNote;
+      $('sm-next').textContent = s.nextStep.summary + (s.nextStep.waitingOnNate ? ' (waiting on my OK)' : '');
+      $('sm-foot').textContent = `Ads $${s.spend.adsUsd} · tokens $${s.spend.tokensUsd.toFixed(2)} of $${s.spend.tokenCapUsd} · day ${c.daysSinceSend}`;
+    })
+    .catch(() => { $('sm-stage').textContent = 'Live data unavailable'; });
+})();
 </script>
 </body>
 </html>
