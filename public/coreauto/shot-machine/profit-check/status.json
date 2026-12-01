@@ -1,0 +1,53 @@
+{
+ "updatedAt": "2026-12-01T07:51:40.940Z",
+ "simulated": false,
+ "slug": "profit-check",
+ "test": "Profit per product check",
+ "question": "Do small store owners trust their profit-per-product numbers?",
+ "method": "Cold email: ask small store owners how they track profit per product",
+ "stage": "waiting-on-replies",
+ "stageLabel": "Waiting on replies",
+ "counts": {
+  "emailsSent": 21,
+  "replies": 0,
+  "answers": 0,
+  "optOuts": 0,
+  "bounced": 0,
+  "signalYes": 0,
+  "signalShare": 0,
+  "signalLabel": "say costs get missed",
+  "methods": {},
+  "daysSinceSend": 0,
+  "missesCosts": 0,
+  "missesCostsShare": 0,
+  "tools": {}
+ },
+ "rule": "Next step only if 3+ owners (and 30%+ of answers) say costs get missed",
+ "decideBy": "2026-12-08",
+ "managerNote": "21 emails sent so far, 11 more waiting to send. 0 real answers, 1 auto-reply, 0 bounces, 0 opt-outs. Too early to read anything.",
+ "nextStep": {
+  "summary": "Keep going as is: send the next approved batch and wait for real answers. Don't change the email or spend anything yet.",
+  "waitingOnNate": false
+ },
+ "spend": {
+  "adsUsd": 0,
+  "tokensUsd": 9.6421,
+  "tokenCapUsd": 30
+ },
+ "history": [
+  {
+   "date": "2026-12-01",
+   "sent": 21,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-01",
+   "sent": 21,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  }
+ ]
+}

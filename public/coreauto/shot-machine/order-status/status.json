@@ -1,0 +1,43 @@
+{
+ "updatedAt": "2026-12-01T07:51:45.859Z",
+ "simulated": false,
+ "slug": "order-status",
+ "test": "Order status replies check",
+ "question": "Do \"where's my order?\" emails eat real time for small store owners?",
+ "method": "Cold email: ask small store owners how many order status emails they get and how they answer them",
+ "stage": "waiting-on-replies",
+ "stageLabel": "Waiting on replies",
+ "counts": {
+  "emailsSent": 0,
+  "replies": 0,
+  "answers": 0,
+  "optOuts": 0,
+  "bounced": 0,
+  "signalYes": 0,
+  "signalShare": 0,
+  "signalLabel": "say it's a real time sink",
+  "methods": {},
+  "daysSinceSend": 0
+ },
+ "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
+ "decideBy": "2026-12-09",
+ "managerNote": "No emails have gone out yet: 13 are waiting to send, 0 sent, 0 replies, 0 answers so far.",
+ "nextStep": {
+  "summary": "Approve and send the 13 waiting emails as the first batch, then wait for replies. No spending and no changes to the method.",
+  "waitingOnNate": false
+ },
+ "spend": {
+  "adsUsd": 0,
+  "tokensUsd": 9.6501,
+  "tokenCapUsd": 30
+ },
+ "history": [
+  {
+   "date": "2026-12-01",
+   "sent": 0,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  }
+ ]
+}

@@ -3,15 +3,56 @@
   {
    "slug": "profit-check",
    "name": "Profit per product check",
-   "idea": "Profit-per-product dashboard for small online stores",
-   "method": "Free check: emailed small store owners to ask how they track profit per product",
+   "idea": "profit-per-product dashboard for small online stores",
+   "question": "Do small store owners trust their profit-per-product numbers?",
+   "method": "Cold email: ask small store owners how they track profit per product",
    "statusUrl": "/coreauto/shot-machine/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-01T07:17:49.681Z",
+   "updatedAt": "2026-12-01T07:51:40.940Z",
    "simulated": false,
-   "headline": "21 emailed, 0 answered, 0 say costs get missed"
+   "decideBy": "2026-12-08",
+   "headline": "21 emailed, 0 answered, 0 say costs get missed",
+   "health": {
+    "status": "needs-attention",
+    "label": "needs attention",
+    "decideBy": "2026-12-08",
+    "nextMilestone": {
+     "label": "First real answer",
+     "due": "2026-12-04",
+     "state": "upcoming"
+    },
+    "checkedAt": "2026-12-01T07:51:45.904Z",
+    "openIssues": 1
+   }
+  },
+  {
+   "slug": "order-status",
+   "name": "Order status replies check",
+   "idea": "automatic order status replies for small online stores",
+   "question": "Do \"where's my order?\" emails eat real time for small store owners?",
+   "method": "Cold email: ask small store owners how many order status emails they get and how they answer them",
+   "statusUrl": "/coreauto/shot-machine/order-status/status.json",
+   "stage": "waiting-on-replies",
+   "stageLabel": "Waiting on replies",
+   "updatedAt": "2026-12-01T07:51:45.859Z",
+   "simulated": false,
+   "decideBy": "2026-12-09",
+   "headline": "0 emailed, 0 answered, 0 say it's a real time sink",
+   "health": {
+    "status": "needs-attention",
+    "label": "needs attention",
+    "decideBy": "2026-12-09",
+    "nextMilestone": {
+     "label": "First 15 emails sent",
+     "due": "2026-12-02",
+     "state": "due-soon"
+    },
+    "checkedAt": "2026-12-01T07:51:45.904Z",
+    "openIssues": 1
+   }
   }
  ],
- "updatedAt": "2026-12-01T07:17:49.681Z"
+ "updatedAt": "2026-12-01T07:51:45.861Z",
+ "trackerCheckedAt": "2026-12-01T07:51:45.904Z"
 }
