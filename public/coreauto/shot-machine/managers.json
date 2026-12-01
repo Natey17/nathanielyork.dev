@@ -13,6 +13,11 @@
    "simulated": false,
    "decideBy": "2026-12-08",
    "headline": "35 emailed, 0 answered, 0 say costs get missed",
+   "model": {
+    "offer": "Dashboard that combines product cost, ad spend, shipping, fees and refunds into profit per product and per order.",
+    "customer": "Shopify merchants who build profit spreadsheets by hand",
+    "price": "$19/month"
+   },
    "health": {
     "status": "on-track",
     "label": "on track",
@@ -39,6 +44,11 @@
    "simulated": false,
    "decideBy": "2026-12-09",
    "headline": "16 emailed, 1 answered, 1 say it's a real time sink",
+   "model": {
+    "offer": "Inbox add-on that detects order status questions and drafts or sends a reply with live tracking.",
+    "customer": "Small ecommerce store owners",
+    "price": "$15/month"
+   },
    "health": {
     "status": "on-track",
     "label": "on track",
@@ -65,6 +75,11 @@
    "simulated": false,
    "decideBy": "2026-12-09",
    "headline": "0 emailed, 0 answered, 0 say returns are a real time sink",
+   "model": {
+    "offer": "Self-serve return portal that creates labels, tracks each return, and shows whether the item was put back in stock.",
+    "customer": "Shopify apparel store owners handling returns by email and spreadsheet",
+    "price": "$29/month"
+   },
    "health": {
     "status": "on-track",
     "label": "on track",
