@@ -1,0 +1,39 @@
+{
+ "updatedAt": "2026-12-01T07:17:49.681Z",
+ "simulated": false,
+ "test": "Profit per product check",
+ "question": "Do small store owners trust their profit-per-product numbers?",
+ "stage": "waiting-on-replies",
+ "stageLabel": "Waiting on replies",
+ "counts": {
+  "emailsSent": 21,
+  "replies": 0,
+  "answers": 0,
+  "optOuts": 0,
+  "bounced": 0,
+  "missesCosts": 0,
+  "missesCostsShare": 0,
+  "tools": {},
+  "daysSinceSend": 0
+ },
+ "rule": "Ad test only if 3+ owners (and 30%+ of answers) say their numbers miss costs",
+ "managerNote": "21 emails sent, 0 bounced, 0 real answers so far; 1 automated reply came back. It's day 0, so there's nothing to read yet.",
+ "nextStep": {
+  "summary": "Wait and let replies come in. Don't spend or send anything yet; recheck tomorrow and plan one follow-up if there are still no answers after a few days.",
+  "waitingOnNate": false
+ },
+ "spend": {
+  "adsUsd": 0,
+  "tokensUsd": 7.431,
+  "tokenCapUsd": 30
+ },
+ "history": [
+  {
+   "date": "2026-12-01",
+   "sent": 21,
+   "replies": 0,
+   "answers": 0,
+   "missesCosts": 0
+  }
+ ]
+}
