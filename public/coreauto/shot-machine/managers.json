@@ -9,26 +9,26 @@
    "statusUrl": "/coreauto/shot-machine/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-01T20:48:27.769Z",
+   "updatedAt": "2026-12-02T18:49:04.549Z",
    "simulated": false,
    "decideBy": "2026-12-08",
-   "headline": "35 emailed, 0 answered, 0 say costs get missed",
    "model": {
     "offer": "Dashboard that combines product cost, ad spend, shipping, fees and refunds into profit per product and per order.",
     "customer": "Shopify merchants who build profit spreadsheets by hand",
     "price": "$19/month"
    },
+   "headline": "35 emailed, 0 answered, 0 say costs get missed",
    "health": {
-    "status": "on-track",
-    "label": "on track",
+    "status": "needs-attention",
+    "label": "needs attention",
     "decideBy": "2026-12-08",
     "nextMilestone": {
      "label": "First real answer",
      "due": "2026-12-04",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-01T20:49:10.469Z",
-    "openIssues": 0
+    "checkedAt": "2026-12-02T18:49:25.896Z",
+    "openIssues": 1
    }
   },
   {
@@ -40,26 +40,26 @@
    "statusUrl": "/coreauto/shot-machine/order-status/status.json",
    "stage": "reading-replies",
    "stageLabel": "Reading replies",
-   "updatedAt": "2026-12-01T20:48:33.625Z",
+   "updatedAt": "2026-12-02T18:49:10.193Z",
    "simulated": false,
    "decideBy": "2026-12-09",
-   "headline": "16 emailed, 1 answered, 1 say it's a real time sink",
    "model": {
     "offer": "Inbox add-on that detects order status questions and drafts or sends a reply with live tracking.",
     "customer": "Small ecommerce store owners",
     "price": "$15/month"
    },
+   "headline": "16 emailed, 1 answered, 1 say it's a real time sink",
    "health": {
-    "status": "on-track",
-    "label": "on track",
+    "status": "needs-attention",
+    "label": "needs attention",
     "decideBy": "2026-12-09",
     "nextMilestone": {
      "label": "5 answers (enough to call it against)",
      "due": "2026-12-09",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-01T20:49:10.469Z",
-    "openIssues": 0
+    "checkedAt": "2026-12-02T18:49:25.896Z",
+    "openIssues": 1
    }
   },
   {
@@ -71,29 +71,29 @@
    "statusUrl": "/coreauto/shot-machine/returns-desk/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-01T20:48:38.155Z",
+   "updatedAt": "2026-12-02T18:49:14.669Z",
    "simulated": false,
    "decideBy": "2026-12-09",
-   "headline": "0 emailed, 0 answered, 0 say returns are a real time sink",
    "model": {
     "offer": "Self-serve return portal that creates labels, tracks each return, and shows whether the item was put back in stock.",
     "customer": "Shopify apparel store owners handling returns by email and spreadsheet",
     "price": "$29/month"
    },
+   "headline": "0 emailed, 0 answered, 0 say returns are a real time sink",
    "health": {
-    "status": "on-track",
-    "label": "on track",
+    "status": "needs-attention",
+    "label": "needs attention",
     "decideBy": "2026-12-09",
     "nextMilestone": {
      "label": "First 10 emails sent",
      "due": "2026-12-02",
      "state": "due-soon"
     },
-    "checkedAt": "2026-12-01T20:49:10.469Z",
-    "openIssues": 0
+    "checkedAt": "2026-12-02T18:49:25.896Z",
+    "openIssues": 1
    }
   }
  ],
- "updatedAt": "2026-12-01T20:48:38.157Z",
- "trackerCheckedAt": "2026-12-01T20:49:10.469Z"
+ "updatedAt": "2026-12-02T18:49:14.670Z",
+ "trackerCheckedAt": "2026-12-02T18:49:25.896Z"
 }

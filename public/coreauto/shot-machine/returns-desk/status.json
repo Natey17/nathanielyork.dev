@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T20:48:38.155Z",
+ "updatedAt": "2026-12-02T18:49:14.669Z",
  "simulated": false,
  "slug": "returns-desk",
  "test": "Returns handling check",
@@ -21,19 +21,26 @@
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say returns are a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "No emails have been sent yet; 10 are waiting for approval to send. There are 0 replies and 0 answers so far.",
+ "managerNote": "No emails have been sent yet; 10 are waiting to send. There are 0 replies and 0 answers, so there is nothing to read yet.",
  "nextStep": {
-  "summary": "Approve and send the first batch of 10 emails, then wait for replies. No spending is needed.",
+  "summary": "Approve and send the waiting batch of 10 emails so the test clock starts, then keep the daily cadence.",
   "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 10.3624,
+  "tokensUsd": 10.3893,
   "tokenCapUsd": 30
  },
  "history": [
   {
    "date": "2026-12-01",
+   "sent": 0,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-02",
    "sent": 0,
    "replies": 0,
    "answers": 0,
