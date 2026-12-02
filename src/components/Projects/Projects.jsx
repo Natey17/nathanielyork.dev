@@ -25,7 +25,7 @@ export function Projects() {
             onMouseLeave={() => setHover((h) => (h === p.id ? null : h))}
           >
             <div className={`${styles.preview} ${p.preview ? "" : "slot"}`}>
-              <span className={styles.badge}>Solo developer</span>
+              <span className={styles.badge}>{p.badge || "Solo developer"}</span>
               {p.preview ? (
                 <img src={p.preview} alt="" />
               ) : (
@@ -59,7 +59,7 @@ export function Projects() {
                   className={styles.primary}
                 >
                   <i className="ph ph-globe" aria-hidden="true" />
-                  Website
+                  {p.linkLabel || "Website"}
                 </a>
                 {p.github ? (
                   <a
@@ -71,25 +71,12 @@ export function Projects() {
                     <i className="ph ph-github-logo" aria-hidden="true" />
                     GitHub
                   </a>
-                ) : (
-                  <span className={`${styles.secondary} ${styles.disabled}`}>
-                    <i className="ph ph-github-logo" aria-hidden="true" />
-                    GitHub
-                  </span>
-                )}
+                ) : null}
               </div>
             </div>
           </article>
         ))}
 
-        <div className={styles.soon}>
-          <span className={styles.soonLabel}>
-            <span className={styles.tick} aria-hidden="true" />
-            In progress
-          </span>
-          <span className={styles.soonTitle}>Coming soon</span>
-          <span className={styles.soonBody}>Next build in the works.</span>
-        </div>
       </div>
 
       <p className={styles.more}>
