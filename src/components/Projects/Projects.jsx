@@ -55,7 +55,7 @@ export function Projects() {
                 <a
                   href={p.url}
                   target={p.url.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
+                  rel={p.url.startsWith("http") ? "noopener noreferrer" : undefined}
                   className={styles.primary}
                 >
                   <i className="ph ph-globe" aria-hidden="true" />

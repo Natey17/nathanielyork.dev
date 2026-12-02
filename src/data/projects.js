@@ -7,7 +7,7 @@ export const PROJECTS = [
     tagline:
       "Six Claude agents review every product in my Amazon business and recommend what to do. Code checks every plan, and I make every call. 33 decisions logged.",
     tags: ["Node.js", "Anthropic SDK", "Multi-agent", "Human-in-the-loop"],
-    url: "/coreauto/agents/",
+    url: "/coreauto/agents/?from=home",
     linkLabel: "View project",
   },
   {
@@ -18,7 +18,7 @@ export const PROJECTS = [
     tagline:
       "An AI manager runs a simulated copy of my store while a coach agent rewrites its instructions. A change only stays if it wins on stores it has never seen. Score up 26%.",
     tags: ["Node.js", "Claude Haiku · Opus", "Simulation", "Held-out evals"],
-    url: "/coreauto/self-improving/",
+    url: "/coreauto/self-improving/?from=home",
     linkLabel: "View project",
   },
   {
@@ -30,7 +30,7 @@ export const PROJECTS = [
     tagline:
       "Agents find real demand online, score business ideas, and test the best ones with real customers before anything gets built. 3 ideas in testing, $0 on ads.",
     tags: ["Node.js", "Claude Opus · Sonnet · Haiku", "Web search", "Gmail"],
-    url: "/coreauto/shot-machine/managers/",
+    url: "/coreauto/shot-machine/managers/?from=home",
     linkLabel: "View project",
   },
   {
