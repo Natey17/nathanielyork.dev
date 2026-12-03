@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T18:49:10.193Z",
+ "updatedAt": "2026-12-03T04:00:18.360Z",
  "simulated": false,
  "slug": "order-status",
  "test": "Order status replies check",
@@ -8,7 +8,7 @@
  "stage": "reading-replies",
  "stageLabel": "Reading replies",
  "counts": {
-  "emailsSent": 16,
+  "emailsSent": 26,
   "replies": 1,
   "answers": 1,
   "optOuts": 0,
@@ -23,14 +23,14 @@
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "16 emails sent, 1 reply so far, and that reply was a real answer. One answer is far too few to conclude anything yet.",
+ "managerNote": "26 emails sent so far, with 1 reply and 1 answer. That one answer points to order status emails taking time, but 1 answer is far too small a sample to conclude anything.",
  "nextStep": {
-  "summary": "Keep the daily batches going and wait for more replies. Nothing in the counts justifies a change or any spending yet.",
+  "summary": "Keep the current approach and wait for more replies. Don't change the email or spend anything yet; re-read the counts tomorrow.",
   "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 10.3808,
+  "tokensUsd": 10.408,
   "tokenCapUsd": 30
  },
  "history": [
@@ -72,6 +72,13 @@
   {
    "date": "2026-12-02",
    "sent": 16,
+   "replies": 1,
+   "answers": 1,
+   "signalYes": 1
+  },
+  {
+   "date": "2026-12-03",
+   "sent": 26,
    "replies": 1,
    "answers": 1,
    "signalYes": 1

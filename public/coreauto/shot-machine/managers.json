@@ -9,7 +9,7 @@
    "statusUrl": "/coreauto/shot-machine/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-02T18:49:04.549Z",
+   "updatedAt": "2026-12-03T04:00:12.532Z",
    "simulated": false,
    "decideBy": "2026-12-08",
    "model": {
@@ -17,7 +17,7 @@
     "customer": "Shopify merchants who build profit spreadsheets by hand",
     "price": "$19/month"
    },
-   "headline": "35 emailed, 0 answered, 0 say costs get missed",
+   "headline": "45 emailed, 0 answered, 0 say costs get missed",
    "health": {
     "status": "needs-attention",
     "label": "needs attention",
@@ -25,9 +25,9 @@
     "nextMilestone": {
      "label": "First real answer",
      "due": "2026-12-04",
-     "state": "upcoming"
+     "state": "due-soon"
     },
-    "checkedAt": "2026-12-02T18:49:25.896Z",
+    "checkedAt": "2026-12-03T04:00:24.121Z",
     "openIssues": 1
    }
   },
@@ -40,7 +40,7 @@
    "statusUrl": "/coreauto/shot-machine/order-status/status.json",
    "stage": "reading-replies",
    "stageLabel": "Reading replies",
-   "updatedAt": "2026-12-02T18:49:10.193Z",
+   "updatedAt": "2026-12-03T04:00:18.360Z",
    "simulated": false,
    "decideBy": "2026-12-09",
    "model": {
@@ -48,7 +48,7 @@
     "customer": "Small ecommerce store owners",
     "price": "$15/month"
    },
-   "headline": "16 emailed, 1 answered, 1 say it's a real time sink",
+   "headline": "26 emailed, 1 answered, 1 say it's a real time sink",
    "health": {
     "status": "needs-attention",
     "label": "needs attention",
@@ -58,7 +58,7 @@
      "due": "2026-12-09",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-02T18:49:25.896Z",
+    "checkedAt": "2026-12-03T04:00:24.121Z",
     "openIssues": 1
    }
   },
@@ -71,7 +71,7 @@
    "statusUrl": "/coreauto/shot-machine/returns-desk/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-02T18:49:14.669Z",
+   "updatedAt": "2026-12-03T04:00:24.087Z",
    "simulated": false,
    "decideBy": "2026-12-09",
    "model": {
@@ -79,21 +79,21 @@
     "customer": "Shopify apparel store owners handling returns by email and spreadsheet",
     "price": "$29/month"
    },
-   "headline": "0 emailed, 0 answered, 0 say returns are a real time sink",
+   "headline": "10 emailed, 0 answered, 0 say returns are a real time sink",
    "health": {
     "status": "needs-attention",
     "label": "needs attention",
     "decideBy": "2026-12-09",
     "nextMilestone": {
-     "label": "First 10 emails sent",
-     "due": "2026-12-02",
-     "state": "due-soon"
+     "label": "First real answer",
+     "due": "2026-12-05",
+     "state": "upcoming"
     },
-    "checkedAt": "2026-12-02T18:49:25.896Z",
+    "checkedAt": "2026-12-03T04:00:24.121Z",
     "openIssues": 1
    }
   }
  ],
- "updatedAt": "2026-12-02T18:49:14.670Z",
- "trackerCheckedAt": "2026-12-02T18:49:25.896Z"
+ "updatedAt": "2026-12-03T04:00:24.088Z",
+ "trackerCheckedAt": "2026-12-03T04:00:24.121Z"
 }

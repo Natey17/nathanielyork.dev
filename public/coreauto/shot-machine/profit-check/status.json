@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T18:49:04.549Z",
+ "updatedAt": "2026-12-03T04:00:12.532Z",
  "simulated": false,
  "slug": "profit-check",
  "test": "Profit per product check",
@@ -8,7 +8,7 @@
  "stage": "waiting-on-replies",
  "stageLabel": "Waiting on replies",
  "counts": {
-  "emailsSent": 35,
+  "emailsSent": 45,
   "replies": 0,
   "answers": 0,
   "optOuts": 0,
@@ -24,14 +24,14 @@
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say costs get missed",
  "decideBy": "2026-12-08",
- "managerNote": "35 emails sent so far, with 11 more waiting to send. No real answers yet; 2 auto-replies came in, which don't count as answers.",
+ "managerNote": "45 emails sent so far, 1 waiting to send. 0 real replies and 0 answers yet; 2 auto-replies came in. It is too early to say anything.",
  "nextStep": {
-  "summary": "Keep sending the daily batches as approved and wait for real replies. It's too early to change anything.",
+  "summary": "Keep sending the daily batches as is and wait for real replies. Re-check once more days have passed since the first email.",
   "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 10.3716,
+  "tokensUsd": 10.3984,
   "tokenCapUsd": 30
  },
  "history": [
@@ -80,6 +80,13 @@
   {
    "date": "2026-12-02",
    "sent": 35,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-03",
+   "sent": 45,
    "replies": 0,
    "answers": 0,
    "signalYes": 0
