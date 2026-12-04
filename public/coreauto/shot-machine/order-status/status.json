@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T17:39:55.682Z",
+ "updatedAt": "2026-12-04T18:45:10.665Z",
  "simulated": false,
  "slug": "order-status",
  "test": "Order status replies check",
@@ -19,18 +19,18 @@
   "methods": {
    "saved-replies": 1
   },
-  "daysSinceSend": 2
+  "daysSinceSend": 3
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "26 emails sent, 1 reply so far, and that reply was an answer. That is far too few to say anything yet; the test is still reading replies.",
+ "managerNote": "26 emails sent, 1 reply, and that reply was a real answer. One answer is far too few to conclude anything, and 8 more emails are waiting for approval to send.",
  "nextStep": {
-  "summary": "Keep the current plan: no new sends or spending today. Check for replies again tomorrow and apply the rules as written.",
+  "summary": "Keep the test as is: approve the 8 waiting emails, keep sending the daily batch, and keep reading replies. Don't change the page or ads and don't spend on ads yet.",
   "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 10.4364,
+  "tokensUsd": 11.3088,
   "tokenCapUsd": 30
  },
  "history": [
@@ -85,6 +85,13 @@
   },
   {
    "date": "2026-12-03",
+   "sent": 26,
+   "replies": 1,
+   "answers": 1,
+   "signalYes": 1
+  },
+  {
+   "date": "2026-12-04",
    "sent": 26,
    "replies": 1,
    "answers": 1,

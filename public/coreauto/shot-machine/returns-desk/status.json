@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T17:40:01.454Z",
+ "updatedAt": "2026-12-04T18:45:16.212Z",
  "simulated": false,
  "slug": "returns-desk",
  "test": "Returns handling check",
@@ -17,18 +17,18 @@
   "signalShare": 0,
   "signalLabel": "say returns are a real time sink",
   "methods": {},
-  "daysSinceSend": 0
+  "daysSinceSend": 1
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say returns are a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "10 emails sent so far, 0 replies, 0 bounces, 0 opt-outs. It is too early to read anything into this.",
+ "managerNote": "10 emails sent so far, 0 bounced, 0 replies, 0 answers. It is day 1, so it is too early to read anything.",
  "nextStep": {
-  "summary": "Keep going as is: hold on the 10 sent emails, approve the next daily batch of about 10 when ready, and check for replies again tomorrow. Ads stay on hold.",
+  "summary": "Keep going as is: approve the 4 waiting emails and let replies come in. No spending and no changes yet.",
   "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 10.4459,
+  "tokensUsd": 11.3179,
   "tokenCapUsd": 30
  },
  "history": [
@@ -55,6 +55,13 @@
   },
   {
    "date": "2026-12-03",
+   "sent": 10,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-04",
    "sent": 10,
    "replies": 0,
    "answers": 0,
