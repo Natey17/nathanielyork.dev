@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T00:43:53.433Z",
+ "updatedAt": "2026-12-06T22:13:05.194Z",
  "simulated": false,
  "slug": "profit-check",
  "test": "Profit per product check",
@@ -17,21 +17,21 @@
   "signalShare": 0,
   "signalLabel": "say costs get missed",
   "methods": {},
-  "daysSinceSend": 4,
+  "daysSinceSend": 5,
   "missesCosts": 0,
   "missesCostsShare": 0,
   "tools": {}
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say costs get missed",
  "decideBy": "2026-12-08",
- "managerNote": "45 emails sent, 0 bounced, 0 real replies and 0 answers so far; 2 automatic replies came in. It is 4 days since the first send, so it is too early to read anything.",
+ "managerNote": "45 emails sent so far, 5 days since the first send. 0 real answers, 2 auto-replies, 0 bounces and 0 opt-outs. Too early to say anything.",
  "nextStep": {
-  "summary": "Keep sending the approved daily batches and wait for replies. Don't change the email or spend money yet, because 4 days with 0 answers is too early to judge.",
+  "summary": "Keep sending the daily batch of 10 as is and hold off on changes until the 7-day mark, when the inconclusive rule can apply. Reconsider the email wording only if silence continues.",
   "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 11.4489,
+  "tokensUsd": 11.4789,
   "tokenCapUsd": 30
  },
  "history": [
@@ -100,6 +100,13 @@
   },
   {
    "date": "2026-12-04",
+   "sent": 45,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-06",
    "sent": 45,
    "replies": 0,
    "answers": 0,
