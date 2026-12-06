@@ -9,7 +9,7 @@
    "statusUrl": "/coreauto/shot-machine/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-04T18:45:04.141Z",
+   "updatedAt": "2026-12-06T00:43:53.433Z",
    "simulated": false,
    "decideBy": "2026-12-08",
    "model": {
@@ -25,10 +25,10 @@
     "nextMilestone": {
      "label": "First real answer",
      "due": "2026-12-04",
-     "state": "due-soon"
+     "state": "overdue"
     },
-    "checkedAt": "2026-12-04T18:46:41.444Z",
-    "openIssues": 1
+    "checkedAt": "2026-12-06T00:44:16.237Z",
+    "openIssues": 3
    }
   },
   {
@@ -40,7 +40,7 @@
    "statusUrl": "/coreauto/shot-machine/order-status/status.json",
    "stage": "reading-replies",
    "stageLabel": "Reading replies",
-   "updatedAt": "2026-12-04T18:45:10.665Z",
+   "updatedAt": "2026-12-06T00:43:58.862Z",
    "simulated": false,
    "decideBy": "2026-12-09",
    "model": {
@@ -58,7 +58,7 @@
      "due": "2026-12-09",
      "state": "upcoming"
     },
-    "checkedAt": "2026-12-04T18:46:41.444Z",
+    "checkedAt": "2026-12-06T00:44:16.237Z",
     "openIssues": 1
    }
   },
@@ -71,7 +71,7 @@
    "statusUrl": "/coreauto/shot-machine/returns-desk/status.json",
    "stage": "waiting-on-replies",
    "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-04T18:45:16.212Z",
+   "updatedAt": "2026-12-06T00:44:04.990Z",
    "simulated": false,
    "decideBy": "2026-12-09",
    "model": {
@@ -87,13 +87,13 @@
     "nextMilestone": {
      "label": "First real answer",
      "due": "2026-12-05",
-     "state": "due-soon"
+     "state": "overdue"
     },
-    "checkedAt": "2026-12-04T18:46:41.444Z",
-    "openIssues": 1
+    "checkedAt": "2026-12-06T00:44:16.237Z",
+    "openIssues": 2
    }
   }
  ],
- "updatedAt": "2026-12-04T18:45:16.216Z",
- "trackerCheckedAt": "2026-12-04T18:46:41.444Z"
+ "updatedAt": "2026-12-06T00:44:04.993Z",
+ "trackerCheckedAt": "2026-12-06T00:44:16.237Z"
 }
