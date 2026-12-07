@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T22:13:10.591Z",
+ "updatedAt": "2026-12-07T20:40:07.243Z",
  "simulated": false,
  "slug": "order-status",
  "test": "Order status replies check",
@@ -19,18 +19,18 @@
   "methods": {
    "saved-replies": 1
   },
-  "daysSinceSend": 5
+  "daysSinceSend": 6
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "26 emails sent so far, with 1 reply and 1 answer. That is far too small a sample to say anything yet; 10 more emails are waiting to send.",
+ "managerNote": "26 emails sent so far, 1 reply, and that reply was an answer. One answer is far too few to conclude anything.",
  "nextStep": {
-  "summary": "Keep the current daily outreach going and wait for more replies. Nothing in the counts calls for a change yet.",
+  "summary": "Keep going as is: approve the 10 waiting emails and keep reading replies. Don't change the message or spend on ads off a single answer.",
   "waitingOnNate": false
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 11.4882,
+  "tokensUsd": 11.5173,
   "tokenCapUsd": 30
  },
  "history": [
@@ -106,6 +106,13 @@
   },
   {
    "date": "2026-12-06",
+   "sent": 26,
+   "replies": 1,
+   "answers": 1,
+   "signalYes": 1
+  },
+  {
+   "date": "2026-12-07",
    "sent": 26,
    "replies": 1,
    "answers": 1,
