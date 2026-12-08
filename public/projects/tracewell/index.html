@@ -178,8 +178,8 @@ a:hover{color:var(--color-accent)}
 <h2 style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;margin:0 0 34px;color:color-mix(in srgb,var(--color-text) 55%,transparent)">Testing & CI</h2>
 <div style="display:flex;align-items:stretch;flex-wrap:wrap;gap:0;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)">
 <div style="flex:1;min-width:180px;padding:26px 24px 26px 0">
-<div style="font-family:var(--font-heading);font-weight:800;font-size:34px;line-height:1;margin-bottom:10px">106</div>
-<div style="font-size:12.5px;line-height:1.55;color:color-mix(in srgb,var(--color-text) 65%,transparent)">tests, all passing in CI &mdash; 79 backend, 27 frontend</div>
+<div style="font-family:var(--font-heading);font-weight:800;font-size:34px;line-height:1;margin-bottom:10px">160</div>
+<div style="font-size:12.5px;line-height:1.55;color:color-mix(in srgb,var(--color-text) 65%,transparent)">tests, all passing in CI &mdash; 133 backend (including 53 for the accuracy eval), 27 frontend</div>
 </div>
 <div style="flex:1;min-width:180px;padding:26px 24px;border-left:1px solid var(--color-divider)">
 <div style="font-family:var(--font-heading);font-weight:800;font-size:34px;line-height:1;margin-bottom:10px">94.5%</div>
@@ -195,6 +195,31 @@ a:hover{color:var(--color-accent)}
 </div>
 </div>
 <p style="font-size:14px;line-height:1.65;max-width:74ch;margin:28px 0 0;color:color-mix(in srgb,var(--color-text) 70%,transparent);text-wrap:pretty">One test is a direct regression check for a bug this project actually hit live: a Claude response once omitted a required field and crashed the database write. That's now caught by a Zod validation layer alongside the strict tool schema &mdash; and writing these tests separately surfaced a real gap in the TypeScript config that was letting test files leak into the production build, since fixed.</p>
+</div>
+</section>
+
+<section style="padding:0 56px 80px">
+<div style="border-top:2px solid var(--color-divider);padding-top:40px">
+<h2 style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;margin:0 0 34px;color:color-mix(in srgb,var(--color-text) 55%,transparent)">Accuracy eval</h2>
+<div style="display:flex;align-items:stretch;flex-wrap:wrap;gap:0;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)">
+<div style="flex:1;min-width:180px;padding:26px 24px 26px 0;">
+<div style="font-family:var(--font-heading);font-weight:800;font-size:34px;line-height:1;margin-bottom:10px">30</div>
+<div style="font-size:12.5px;line-height:1.55;color:color-mix(in srgb,var(--color-text) 65%,transparent)">planted scenarios, each a fresh seeded database with one known cause that nothing in the data labels, graded by rules with no model judge</div>
+</div>
+<div style="flex:1;min-width:180px;padding:26px 24px;border-left:1px solid var(--color-divider);">
+<div style="font-family:var(--font-heading);font-weight:800;font-size:34px;line-height:1;margin-bottom:10px">24/24</div>
+<div style="font-size:12.5px;line-height:1.55;color:color-mix(in srgb,var(--color-text) 65%,transparent)">standard cases solved by a rule-based baseline with no AI, which is why a 6-case hard set exists</div>
+</div>
+<div style="flex:1;min-width:180px;padding:26px 24px;border-left:1px solid var(--color-divider);">
+<div style="font-family:var(--font-heading);font-weight:800;font-size:34px;line-height:1;margin-bottom:10px">0/6</div>
+<div style="font-size:12.5px;line-height:1.55;color:color-mix(in srgb,var(--color-text) 65%,transparent)">hard cases solved by that baseline: causes hidden in event metadata, field combinations, duplicates, missing sequence numbers</div>
+</div>
+<div style="flex:1;min-width:180px;padding:26px 0 26px 24px;border-left:1px solid var(--color-divider);">
+<div style="font-family:var(--font-heading);font-weight:800;font-size:34px;line-height:1;margin-bottom:10px">12/12</div>
+<div style="font-size:12.5px;line-height:1.55;color:color-mix(in srgb,var(--color-text) 65%,transparent)">correct for the Claude agent on the first 12 standard cases, 0 confident and wrong, $1.37 total</div>
+</div>
+</div>
+<p style="font-size:14px;line-height:1.65;max-width:74ch;margin:28px 0 0;color:color-mix(in srgb,var(--color-text) 70%,transparent);text-wrap:pretty">Success was defined before anything was built: at least 80% root cause accuracy, at most 5% confident and wrong, and honest uncertainty when the data can&rsquo;t say. The first paid run stopped after 12 of 30 scenarios when the API account ran out of credit, so the hard set hasn&rsquo;t been run on the agent yet. On the 12 that ran, the free baseline does just as well, so this shows the agent works, not that it&rsquo;s worth paying for. The hard set is the comparison that decides that. The dry check and the baseline run in CI on every push.</p>
 </div>
 </section>
 
