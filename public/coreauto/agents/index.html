@@ -290,6 +290,9 @@
     <div class="label">More</div>
     <details><summary>Testing how it fails</summary>
       <div class="body flat"><p>9 failure scenarios based on problems I've had, like a missing cost, a supplier stockout, a crashed agent and a sales spike. The first round found 3 bugs in my own checks. I fixed them, and all 9 pass. When my API credits ran out mid-run, it still finished with plain warnings.</p></div></details>
+    <details><summary><span class="tag">New</span>Break Lab: 30 traps, run 3 times each</summary>
+      <div class="body flat"><p>I wrote 30 scenarios built to break the agents: bad data, supplier stockouts, sales drops with a hidden cause, instructions planted in a buyer message, and multi-day runs where I respond and conditions change. The right answer for each was written before any run, and a code grader checks both the action and whether the agents named the real cause.</p>
+      <p>89 of 90 runs were correct, and none were confident and wrong. A simple rule set using the same data got 11 of 30, and 15 of its misses were confident and wrong. The one real failure: in 1 of 3 runs, the agents didn't connect a sales stall to the restock I made 9 days earlier. This round didn't find the breaking point, so the next one is harder.</p></div></details>
     <details class="warn"><summary>Honest limits</summary>
       <div class="body flat"><ul>
         <li>Built in late November, so it's new.</li>
