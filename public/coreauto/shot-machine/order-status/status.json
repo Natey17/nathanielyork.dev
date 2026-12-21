@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-07T20:40:07.243Z",
+ "updatedAt": "2026-12-21T18:05:26.390Z",
  "simulated": false,
  "slug": "order-status",
  "test": "Order status replies check",
  "question": "Do \"where's my order?\" emails eat real time for small store owners?",
  "method": "Cold email: ask small store owners how many order status emails they get and how they answer them",
- "stage": "reading-replies",
- "stageLabel": "Reading replies",
+ "stage": "inconclusive",
+ "stageLabel": "Inconclusive",
  "counts": {
   "emailsSent": 26,
   "replies": 1,
@@ -19,18 +19,18 @@
   "methods": {
    "saved-replies": 1
   },
-  "daysSinceSend": 6
+  "daysSinceSend": 20
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "26 emails sent so far, 1 reply, and that reply was an answer. One answer is far too few to conclude anything.",
+ "managerNote": "26 emails sent, 1 reply, and that reply was a real answer. With only 1 answer after 20 days, the test can't say yes or no yet.",
  "nextStep": {
-  "summary": "Keep going as is: approve the 10 waiting emails and keep reading replies. Don't change the message or spend on ads off a single answer.",
-  "waitingOnNate": false
+  "summary": "Approve the 10 waiting emails and keep sending daily batches to try to reach 5 answers. Optionally follow up with earlier non-responders once, with a short and friendly nudge.",
+  "waitingOnNate": true
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 11.5173,
+  "tokensUsd": 11.549,
   "tokenCapUsd": 30
  },
  "history": [
@@ -113,6 +113,13 @@
   },
   {
    "date": "2026-12-07",
+   "sent": 26,
+   "replies": 1,
+   "answers": 1,
+   "signalYes": 1
+  },
+  {
+   "date": "2026-12-21",
    "sent": 26,
    "replies": 1,
    "answers": 1,

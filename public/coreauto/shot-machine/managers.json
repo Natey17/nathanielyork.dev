@@ -7,9 +7,9 @@
    "question": "Do small store owners trust their profit-per-product numbers?",
    "method": "Cold email: ask small store owners how they track profit per product",
    "statusUrl": "/coreauto/shot-machine/status.json",
-   "stage": "waiting-on-replies",
-   "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-07T20:40:01.016Z",
+   "stage": "inconclusive",
+   "stageLabel": "Inconclusive",
+   "updatedAt": "2026-12-21T18:05:18.885Z",
    "simulated": false,
    "decideBy": "2026-12-08",
    "model": {
@@ -27,7 +27,7 @@
      "due": "2026-12-04",
      "state": "overdue"
     },
-    "checkedAt": "2026-12-07T20:40:22.685Z",
+    "checkedAt": "2026-12-21T18:05:44.971Z",
     "openIssues": 3
    }
   },
@@ -38,9 +38,9 @@
    "question": "Do \"where's my order?\" emails eat real time for small store owners?",
    "method": "Cold email: ask small store owners how many order status emails they get and how they answer them",
    "statusUrl": "/coreauto/shot-machine/order-status/status.json",
-   "stage": "reading-replies",
-   "stageLabel": "Reading replies",
-   "updatedAt": "2026-12-07T20:40:07.243Z",
+   "stage": "inconclusive",
+   "stageLabel": "Inconclusive",
+   "updatedAt": "2026-12-21T18:05:26.390Z",
    "simulated": false,
    "decideBy": "2026-12-09",
    "model": {
@@ -56,9 +56,9 @@
     "nextMilestone": {
      "label": "5 answers (enough to call it against)",
      "due": "2026-12-09",
-     "state": "upcoming"
+     "state": "overdue"
     },
-    "checkedAt": "2026-12-07T20:40:22.685Z",
+    "checkedAt": "2026-12-21T18:05:44.971Z",
     "openIssues": 2
    }
   },
@@ -69,9 +69,9 @@
    "question": "Do returns eat real time for small clothing stores?",
    "method": "Cold email: ask small clothing store owners how many returns they handle and how",
    "statusUrl": "/coreauto/shot-machine/returns-desk/status.json",
-   "stage": "waiting-on-replies",
-   "stageLabel": "Waiting on replies",
-   "updatedAt": "2026-12-07T20:40:13.130Z",
+   "stage": "inconclusive",
+   "stageLabel": "Inconclusive",
+   "updatedAt": "2026-12-21T18:05:34.310Z",
    "simulated": false,
    "decideBy": "2026-12-09",
    "model": {
@@ -89,11 +89,11 @@
      "due": "2026-12-05",
      "state": "overdue"
     },
-    "checkedAt": "2026-12-07T20:40:22.685Z",
+    "checkedAt": "2026-12-21T18:05:44.971Z",
     "openIssues": 3
    }
   }
  ],
- "updatedAt": "2026-12-07T20:40:13.133Z",
- "trackerCheckedAt": "2026-12-07T20:40:22.685Z"
+ "updatedAt": "2026-12-21T18:05:34.311Z",
+ "trackerCheckedAt": "2026-12-21T18:05:44.971Z"
 }

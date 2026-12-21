@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-07T20:40:01.016Z",
+ "updatedAt": "2026-12-21T18:05:18.885Z",
  "simulated": false,
  "slug": "profit-check",
  "test": "Profit per product check",
  "question": "Do small store owners trust their profit-per-product numbers?",
  "method": "Cold email: ask small store owners how they track profit per product",
- "stage": "waiting-on-replies",
- "stageLabel": "Waiting on replies",
+ "stage": "inconclusive",
+ "stageLabel": "Inconclusive",
  "counts": {
   "emailsSent": 45,
   "replies": 0,
@@ -17,21 +17,21 @@
   "signalShare": 0,
   "signalLabel": "say costs get missed",
   "methods": {},
-  "daysSinceSend": 6,
+  "daysSinceSend": 20,
   "missesCosts": 0,
   "missesCostsShare": 0,
   "tools": {}
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say costs get missed",
  "decideBy": "2026-12-08",
- "managerNote": "45 emails sent, 0 bounced, 0 real replies and 0 answers so far; 2 auto-replies came in. Still too early to say anything, and 10 more emails are waiting to send.",
+ "managerNote": "45 emails sent, 0 answers so far (3 automated replies, 0 bounces, 0 opt-outs). It has been 20 days since the first send, so under the pre-set rules the test is inconclusive.",
  "nextStep": {
-  "summary": "Hold one more day to reach the 7-day mark, then decide. Meanwhile consider approving a short, friendly follow-up to the 45 already emailed, since 0 answers is a very small sample and the first email may simply have been missed.",
+  "summary": "The test has hit the inconclusive rule with 0 answers from 45 emails. Rather than just sending more of the same, rewrite the email (shorter, one easy question, easier to reply to) and send it to the next batch, then reassess.",
   "waitingOnNate": true
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 11.5075,
+  "tokensUsd": 11.538,
   "tokenCapUsd": 30
  },
  "history": [
@@ -121,6 +121,13 @@
   },
   {
    "date": "2026-12-07",
+   "sent": 45,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-21",
    "sent": 45,
    "replies": 0,
    "answers": 0,
