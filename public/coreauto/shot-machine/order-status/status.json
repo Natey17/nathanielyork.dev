@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T18:05:26.390Z",
+ "updatedAt": "2026-12-22T16:13:01.856Z",
  "simulated": false,
  "slug": "order-status",
  "test": "Order status replies check",
@@ -19,18 +19,18 @@
   "methods": {
    "saved-replies": 1
   },
-  "daysSinceSend": 20
+  "daysSinceSend": 21
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "26 emails sent, 1 reply, and that reply was a real answer. With only 1 answer after 20 days, the test can't say yes or no yet.",
+ "managerNote": "26 emails sent, 1 answer so far, and it points toward the problem being real. That is far too small a sample to conclude anything, and 21 days have passed with fewer than 5 answers.",
  "nextStep": {
-  "summary": "Approve the 10 waiting emails and keep sending daily batches to try to reach 5 answers. Optionally follow up with earlier non-responders once, with a short and friendly nudge.",
+  "summary": "Approve the 10 waiting emails and keep sending daily batches to try to reach 5 answers, since the rule-based stage is inconclusive with only 1 answer.",
   "waitingOnNate": true
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 11.549,
+  "tokensUsd": 11.5819,
   "tokenCapUsd": 30
  },
  "history": [
@@ -120,6 +120,13 @@
   },
   {
    "date": "2026-12-21",
+   "sent": 26,
+   "replies": 1,
+   "answers": 1,
+   "signalYes": 1
+  },
+  {
+   "date": "2026-12-22",
    "sent": 26,
    "replies": 1,
    "answers": 1,

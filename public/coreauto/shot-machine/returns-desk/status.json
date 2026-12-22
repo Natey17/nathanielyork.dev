@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T18:05:34.310Z",
+ "updatedAt": "2026-12-22T16:13:09.179Z",
  "simulated": false,
  "slug": "returns-desk",
  "test": "Returns handling check",
@@ -17,18 +17,18 @@
   "signalShare": 0,
   "signalLabel": "say returns are a real time sink",
   "methods": {},
-  "daysSinceSend": 18
+  "daysSinceSend": 19
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say returns are a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "10 emails sent, 0 replies, 0 answers after 18 days. That is too few answers to say anything either way, so the test is inconclusive for now.",
+ "managerNote": "10 emails sent, 0 replies, 0 answers after 19 days. Another 10 are waiting to send. That is too little to say anything about returns.",
  "nextStep": {
-  "summary": "Zero replies from the first 10 emails. Before sending the next batch, decide whether to send it as is or change the email first. Nothing sends without your approval.",
+  "summary": "Approve the waiting batch of 10 emails, ideally with a shorter, easier-to-answer ask (one question about weekly returns). Sending more is the only way to get answers, since 10 emails with 0 replies is a very small sample.",
   "waitingOnNate": true
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 11.5601,
+  "tokensUsd": 11.5919,
   "tokenCapUsd": 30
  },
  "history": [
@@ -90,6 +90,13 @@
   },
   {
    "date": "2026-12-21",
+   "sent": 10,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-22",
    "sent": 10,
    "replies": 0,
    "answers": 0,

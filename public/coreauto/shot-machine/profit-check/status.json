@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T18:05:18.885Z",
+ "updatedAt": "2026-12-22T16:12:54.466Z",
  "simulated": false,
  "slug": "profit-check",
  "test": "Profit per product check",
@@ -17,31 +17,24 @@
   "signalShare": 0,
   "signalLabel": "say costs get missed",
   "methods": {},
-  "daysSinceSend": 20,
+  "daysSinceSend": 21,
   "missesCosts": 0,
   "missesCostsShare": 0,
   "tools": {}
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say costs get missed",
  "decideBy": "2026-12-08",
- "managerNote": "45 emails sent, 0 answers so far (3 automated replies, 0 bounces, 0 opt-outs). It has been 20 days since the first send, so under the pre-set rules the test is inconclusive.",
+ "managerNote": "45 emails sent over 21 days with 0 real answers so far (3 automatic replies only), so the test is inconclusive under the rules set in advance.",
  "nextStep": {
-  "summary": "The test has hit the inconclusive rule with 0 answers from 45 emails. Rather than just sending more of the same, rewrite the email (shorter, one easy question, easier to reply to) and send it to the next batch, then reassess.",
+  "summary": "Zero answers after 21 days suggests the cold email itself isn't getting responses. Rewrite the email to be shorter with one easy question, then send the waiting batch of 10 with the new wording to see if replies change.",
   "waitingOnNate": true
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 11.538,
+  "tokensUsd": 11.5711,
   "tokenCapUsd": 30
  },
  "history": [
-  {
-   "date": "2026-12-01",
-   "sent": 21,
-   "replies": 0,
-   "answers": 0,
-   "signalYes": 0
-  },
   {
    "date": "2026-12-01",
    "sent": 21,
@@ -128,6 +121,13 @@
   },
   {
    "date": "2026-12-21",
+   "sent": 45,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-22",
    "sent": 45,
    "replies": 0,
    "answers": 0,
