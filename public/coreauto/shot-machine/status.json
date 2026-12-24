@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T09:21:36.074Z",
+ "updatedAt": "2026-12-24T16:12:56.753Z",
  "simulated": false,
  "slug": "profit-check",
  "test": "Profit per product check",
@@ -24,24 +24,17 @@
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say costs get missed",
  "decideBy": "2026-12-08",
- "managerNote": "45 emails sent over 23 days, with 0 real answers so far. 3 automated replies came back, 0 bounced, 0 opt-outs, and 10 more are waiting to send.",
+ "managerNote": "45 emails sent over 23 days, with 0 human replies and 3 auto-replies. 0 answers so far, which is under the 5 needed, so the test is inconclusive.",
  "nextStep": {
-  "summary": "Rewrite the cold email (shorter, one easy question, clearer reason for asking) and send the next 10 with the new version, so we can compare against the 45 that got no answers.",
+  "summary": "With 0 answers after 23 days, the main problem is the email, not the idea. Propose rewriting the email (shorter, one easy question) before sending the remaining 10, then watching replies for a week.",
   "waitingOnNate": true
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 11.6029,
+  "tokensUsd": 11.6354,
   "tokenCapUsd": 30
  },
  "history": [
-  {
-   "date": "2026-12-01",
-   "sent": 32,
-   "replies": 0,
-   "answers": 0,
-   "signalYes": 0
-  },
   {
    "date": "2026-12-01",
    "sent": 32,
@@ -121,6 +114,13 @@
   },
   {
    "date": "2026-12-22",
+   "sent": 45,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-24",
    "sent": 45,
    "replies": 0,
    "answers": 0,

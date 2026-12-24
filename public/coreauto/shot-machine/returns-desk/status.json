@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T09:21:50.018Z",
+ "updatedAt": "2026-12-24T16:13:08.728Z",
  "simulated": false,
  "slug": "returns-desk",
  "test": "Returns handling check",
@@ -21,14 +21,14 @@
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say returns are a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "10 emails sent, 0 replies, 0 answers after 21 days. 10 more are waiting to send. With no answers, this test can't say anything yet.",
+ "managerNote": "10 emails sent, 0 replies, 0 answers after 21 days. 10 more are waiting to send. Too few answers to say anything either way.",
  "nextStep": {
-  "summary": "No replies from the first 10 emails after 21 days. Suggest approving the waiting batch, but with a shorter, easier-to-answer email (one question) so we learn whether the wording was the problem.",
+  "summary": "Zero replies from the first 10 emails suggests the message may be the problem. Suggest rewording the email (shorter, one easy question) before approving the waiting batch of 10, then keep sending in small batches.",
   "waitingOnNate": true
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 11.6244,
+  "tokensUsd": 11.6561,
   "tokenCapUsd": 30
  },
  "history": [
@@ -97,6 +97,13 @@
   },
   {
    "date": "2026-12-22",
+   "sent": 10,
+   "replies": 0,
+   "answers": 0,
+   "signalYes": 0
+  },
+  {
+   "date": "2026-12-24",
    "sent": 10,
    "replies": 0,
    "answers": 0,
