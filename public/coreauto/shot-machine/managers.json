@@ -9,7 +9,7 @@
    "statusUrl": "/coreauto/shot-machine/status.json",
    "stage": "inconclusive",
    "stageLabel": "Inconclusive",
-   "updatedAt": "2026-12-24T16:12:56.753Z",
+   "updatedAt": "2026-12-26T04:28:27.198Z",
    "simulated": false,
    "decideBy": "2026-12-08",
    "model": {
@@ -27,7 +27,7 @@
      "due": "2026-12-04",
      "state": "overdue"
     },
-    "checkedAt": "2026-12-24T16:13:21.546Z",
+    "checkedAt": "2026-12-26T04:28:44.695Z",
     "openIssues": 3
    }
   },
@@ -40,7 +40,7 @@
    "statusUrl": "/coreauto/shot-machine/order-status/status.json",
    "stage": "inconclusive",
    "stageLabel": "Inconclusive",
-   "updatedAt": "2026-12-24T16:13:02.667Z",
+   "updatedAt": "2026-12-26T04:28:32.623Z",
    "simulated": false,
    "decideBy": "2026-12-09",
    "model": {
@@ -58,7 +58,7 @@
      "due": "2026-12-09",
      "state": "overdue"
     },
-    "checkedAt": "2026-12-24T16:13:21.546Z",
+    "checkedAt": "2026-12-26T04:28:44.695Z",
     "openIssues": 2
    }
   },
@@ -71,7 +71,7 @@
    "statusUrl": "/coreauto/shot-machine/returns-desk/status.json",
    "stage": "inconclusive",
    "stageLabel": "Inconclusive",
-   "updatedAt": "2026-12-24T16:13:08.728Z",
+   "updatedAt": "2026-12-26T04:28:38.695Z",
    "simulated": false,
    "decideBy": "2026-12-09",
    "model": {
@@ -89,11 +89,11 @@
      "due": "2026-12-05",
      "state": "overdue"
     },
-    "checkedAt": "2026-12-24T16:13:21.546Z",
+    "checkedAt": "2026-12-26T04:28:44.695Z",
     "openIssues": 3
    }
   }
  ],
- "updatedAt": "2026-12-24T16:13:08.730Z",
- "trackerCheckedAt": "2026-12-24T16:13:21.546Z"
+ "updatedAt": "2026-12-26T04:28:38.697Z",
+ "trackerCheckedAt": "2026-12-26T04:28:44.695Z"
 }

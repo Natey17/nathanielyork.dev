@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T16:13:02.667Z",
+ "updatedAt": "2026-12-26T04:28:32.623Z",
  "simulated": false,
  "slug": "order-status",
  "test": "Order status replies check",
@@ -19,28 +19,21 @@
   "methods": {
    "saved-replies": 1
   },
-  "daysSinceSend": 23
+  "daysSinceSend": 24
  },
  "rule": "Next step only if 3+ owners (and 30%+ of answers) say it's a real time sink",
  "decideBy": "2026-12-09",
- "managerNote": "26 emails sent, 1 reply, and that reply was an answer. 1 of 1 answers showed the problem, but one answer is far too small a sample to conclude anything. 10 more emails are waiting to send.",
+ "managerNote": "26 emails sent, 1 reply, and that reply was a real answer. It's been 24 days since the first send, and with fewer than 5 answers the rules call this inconclusive.",
  "nextStep": {
-  "summary": "Approve the 10 waiting emails and consider a short follow-up to people who haven't replied, to get more answers before the decide-by date.",
+  "summary": "Approve the 10 waiting emails and keep sending daily batches to get toward 5 answers. Optionally, consider a short follow-up to people who haven't replied.",
   "waitingOnNate": true
  },
  "spend": {
   "adsUsd": 0,
-  "tokensUsd": 11.646,
+  "tokensUsd": 11.6759,
   "tokenCapUsd": 30
  },
  "history": [
-  {
-   "date": "2026-12-01",
-   "sent": 13,
-   "replies": 1,
-   "answers": 1,
-   "signalYes": 1
-  },
   {
    "date": "2026-12-01",
    "sent": 16,
@@ -127,6 +120,13 @@
   },
   {
    "date": "2026-12-24",
+   "sent": 26,
+   "replies": 1,
+   "answers": 1,
+   "signalYes": 1
+  },
+  {
+   "date": "2026-12-26",
    "sent": 26,
    "replies": 1,
    "answers": 1,
